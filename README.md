@@ -2,6 +2,21 @@
 
 เว็บไซต์แนะนำแพลตฟอร์มบริหารจัดการโครงการที่อยู่อาศัยและนิติบุคคลครบวงจร เชื่อมต่อการทำงานระหว่างสำนักงานนิติบุคคล (**PMCENTER WebApp**), เจ้าหน้าที่ภาคสนาม (**JNITI MobileApp**) และผู้อยู่อาศัย (**JEAB MobileApp**)
 
+## Handoff สำหรับ Claude
+
+สถานะล่าสุด ณ 7 ธันวาคม 2026:
+
+- หน้าเว็บเรียงลำดับส่วนหลักเป็น **Hero → Feature Carousel → Why choose this ecosystem → FAQ → CTA → Footer** (`src/App.tsx`)
+- ปุ่ม Demo ใน Hero ใช้ `href="#cta"` เพื่อเลื่อนไปยัง CTA section
+- Hero showcase จำลองหน้าต่าง Safari และมีแผนภาพการเชื่อมต่อ PMCENTER ไปยัง JEAB และ JNITI
+- เส้นเชื่อมบนจอ `md` ขึ้นไปใช้คอมโพเนนต์ `AnimatedBeamFanOut` (`src/components/shadcn-space/animated-beam/animated-beam-05.tsx` และ `animated-beam-05.css`) วาดเส้นโค้ง SVG จากกึ่งกลางขอบล่าง `PMCENTER` ไปยังกึ่งกลางขอบบนของ `JEAB` และ `JNITI` พร้อมจุด Anchor และวงแหวนกระพริบเมื่อลำแสงถึงปลายทาง
+- Animation ของ beam รองรับ `reducedMotion` prop และ `@media (prefers-reduced-motion: reduce)`
+- รองรับ path alias `@/*` ไปยัง `./src/*` ใน `tsconfig.json` และ `vite.config.ts`
+- เนื้อหาและข้อมูลแบบมีโครงสร้างให้แก้ที่ `src/data/ecosystemData.ts` แทนการ hardcode ใน component
+- หากเปลี่ยนโครงสร้างของ section ให้ปรับ skeleton คู่กันใน `src/components/Skeletons.tsx`
+
+การตรวจสอบล่าสุด: `npm run build` ผ่านแล้ว (มีเพียงคำเตือน Vite ว่า bundle หลักขนาดเกิน 500 kB ซึ่งไม่ทำให้ build ล้มเหลว)
+
 ## Tech Stack
 
 - **Framework:** React 19 + Vite 6 + TypeScript
@@ -28,14 +43,15 @@ npm run preview
 
 ## Key Features
 
-- **Section-by-Section Skeleton Loading:** แสดง Skeleton ที่สอดคล้องกับเลย์เอาต์ของแต่ละ Section (`NavbarSkeleton`, `HeroSkeleton`, `FeatureCarouselSkeleton`, `FaqSkeleton`, `CtaMasonrySkeleton`, `FooterSkeleton`) พร้อมปุ่ม **"จำลอง Skeleton Loading"** ที่มุมขวาล่างสำหรับทดสอบซ้ำได้ตลอดเวลา
+- **Section-by-Section Skeleton Loading:** แสดง Skeleton ที่สอดคล้องกับเลย์เอาต์ของแต่ละ Section (`NavbarSkeleton`, `HeroSkeleton`, `FeatureCarouselSkeleton`, `EcosystemBenefitsSkeleton`, `FaqSkeleton`, `CtaMasonrySkeleton`, `FooterSkeleton`) พร้อมปุ่ม **"จำลอง Skeleton Loading"** ที่มุมขวาล่างสำหรับทดสอบซ้ำได้ตลอดเวลา
 - **Floating Navbar:** แถบนำทางแบบลอยกึ่งกลาง ซ่อนอัตโนมัติเมื่อเลื่อนลงและแสดงกลับเมื่อเลื่อนขึ้น แสดงเฉพาะโลโก้ PMCENTER พร้อมเมนู Responsive บนมือถือ
-- **Hero Section & Typewriter:** พาดหัวหลักพร้อมแอนิเมชันพิมพ์สลับคำ `PMCENTER` → `JNITI` → `JEAB` จัดกึ่งกลางหน้าจอ และกรอบแสดงโครงสร้างการเชื่อมต่อแบบ Real-Time
+- **Hero Section & Typewriter:** พาดหัวหลักพร้อมแอนิเมชันพิมพ์สลับคำ `PMCENTER` → `JNITI` → `JEAB` จัดกึ่งกลางหน้าจอ กรอบ Hero จำลอง Safari และแสดงเส้น beam เชื่อม PMCENTER ไปยัง JEAB/JNITI แบบ Real-Time
 - **3-Category Apple Cards Carousel:** แบ่งหมวดหมู่แพลตฟอร์มตาม WAI-ARIA `tablist`
-  - **1. PMCENTER:** การ์ด UI Mockup สำหรับงานบริหารส่วนกลางบนเว็บ
-  - **2. JNITI:** การ์ดภาพหน้าจอแอปจริง 6 ฟีเจอร์ (`/images/carousel/jniti-1.webp` – `jniti-6.webp`)
-  - **3. JEAB:** การ์ดภาพหน้าจอแอปจริง 5 ฟีเจอร์ (`/images/carousel/jeab-1.webp` – `jeab-5.webp`)
+  - **PMCENTER:** การ์ด UI Mockup สำหรับงานบริหารส่วนกลางบนเว็บ
+  - **JNITI:** การ์ดภาพหน้าจอแอปจริง 6 ฟีเจอร์ (`/images/carousel/jniti-1.webp` – `jniti-6.webp`)
+  - **JEAB:** การ์ดภาพหน้าจอแอปจริง 5 ฟีเจอร์ (`/images/carousel/jeab-1.webp` – `jeab-5.webp`)
   - คลิกการ์ดแต่ละใบเพื่อเปิด Modal ดูขั้นตอนการทำงานเชื่อมโยง 3 ขั้นตอนและประโยชน์หลัก
+- **Why choose this ecosystem:** การ์ดประโยชน์ของระบบ แยกออกจาก CTA และวางถัดจาก Feature Carousel
 - **FAQ Accordion:** คำถามที่พบบ่อยพร้อมสถานะ `aria-expanded` / `aria-controls`
 - **CTA Masonry Gallery & Demo Request Modal:** ปุ่มนัดหมายชมระบบ, ช่องทางติดต่อ, ลิงก์ดาวน์โหลด App Store / Google Play และแกลเลอรีจุดเด่นระบบแบบ Masonry
 - **Centered Footer:** ส่วนท้ายจัดกึ่งกลางพร้อมโลโก้ทั้ง 3 แพลตฟอร์มและลิงก์นำทาง
@@ -51,6 +67,7 @@ src/
     CardVisualMockup.tsx   # UI Mockup สำหรับการ์ดหมวด PMCENTER
     CtaMasonrySection.tsx  # CTA, App Store/Google Play และ Masonry Gallery
     DemoRequestModal.tsx   # Modal แบบฟอร์มนัดหมายชมระบบ (Request Demo)
+    EcosystemBenefitsSection.tsx # Why choose this ecosystem
     FaqSection.tsx         # คำถามที่พบบ่อย (Accordion)
     FeatureCarouselSection.tsx # แท็บ 3 หมวดหมู่ + Apple Cards Carousel + Modal
     FloatingNavbar.tsx     # แถบนำทาง Floating Pill
@@ -58,6 +75,10 @@ src/
     HeroSection.tsx        # ส่วนแนะนำหลัก + Ecosystem Diagram
     Skeletons.tsx          # Skeleton Loading ของทุก Section
     TextGenerateTypewriter.tsx # คอมโพเนนต์ Typewriter สลับคำ
+    shadcn-space/
+      animated-beam/
+        animated-beam-05.tsx # SVG Connector Beam จาก PMCENTER ไปยัง JEAB/JNITI
+        animated-beam-05.css # Keyframes ของลำแสงและวงแหวนปลายทาง
   data/
     ecosystemData.ts       # ข้อมูลเนื้อหา แพลตฟอร์ม การ์ด FAQ และช่องทางติดต่อ
   lib/
@@ -66,4 +87,3 @@ src/
   index.css                # Tailwind v4 @theme tokens และ custom utilities
   main.tsx                 # จุดเริ่มต้นของแอป
 ```
-# pmcenter

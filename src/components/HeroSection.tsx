@@ -1,8 +1,9 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpDown, BellRing, Check, FileCheck2, LockKeyhole, PackageCheck, RotateCw, ShieldCheck } from 'lucide-react';
 import { HERO_DATA } from '../data/ecosystemData';
 import { PlatformLogo } from './BrandLogos';
 import { TextGenerateTypewriter, type TypewriterWord } from './TextGenerateTypewriter';
+import AnimatedBeamFanOut from '@/components/shadcn-space/animated-beam/animated-beam-05';
 
 const TYPEWRITER_PLATFORMS: TypewriterWord[] = [
   { text: 'PMCENTER', className: 'text-blue-700 rounded-full bg-blue-200 px-6 py-0.5' },
@@ -14,6 +15,8 @@ const TYPEWRITER_PLATFORMS: TypewriterWord[] = [
 ];
 
 export function HeroSection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       id="hero"
@@ -143,13 +146,14 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Sync Connector */}
-              <div className="my-3 flex items-center justify-center">
+              {/* PMCENTER connection paths to the two mobile apps */}
+              <div className="my-4 flex justify-center md:hidden">
                 <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700">
                   <ArrowUpDown className="h-3.5 w-3.5" aria-hidden="true" />
                   ซิงก์การแจ้งเตือนสองทางทันที
                 </div>
               </div>
+              <AnimatedBeamFanOut reducedMotion={Boolean(prefersReducedMotion)} />
 
               {/* Bottom MobileApps: JEAB & JNITI */}
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
