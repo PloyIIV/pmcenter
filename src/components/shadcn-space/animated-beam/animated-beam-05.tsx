@@ -1,12 +1,12 @@
 import { cn } from '@/lib/utils';
 import '@/components/shadcn-space/animated-beam/animated-beam-05.css';
 
-// Paths are drawn in a 400 x 80 viewBox:
-// Source at bottom-center of PMCENTER (200, 0), targets at top-center of JEAB (98.4, 80) and JNITI (301.6, 80)
+// Paths are drawn in a 1000 x 80 viewBox (near 1:1 with desktop container):
+// Source at bottom-center of PMCENTER (500, 0), targets at top-center of JEAB (246, 80) and JNITI (754, 80)
 const targets = [
   {
     label: 'JEAB',
-    x: 98.4,
+    x: 246,
     positionClass: 'left-[calc(25%-4px)]',
     trackClass: 'stroke-amber-200/90',
     beamClass: 'stroke-amber-500',
@@ -15,7 +15,7 @@ const targets = [
   },
   {
     label: 'JNITI',
-    x: 301.6,
+    x: 754,
     positionClass: 'left-[calc(75%+4px)]',
     trackClass: 'stroke-sky-200/90',
     beamClass: 'stroke-sky-600',
@@ -24,7 +24,7 @@ const targets = [
   },
 ].map((target) => ({
   ...target,
-  path: `M 200 0 V 22 C 200 44 ${target.x} 36 ${target.x} 58 V 80`,
+  path: `M 500 0 V 40 H ${target.x} V 80`,
 }));
 
 interface AnimatedBeamFanOutProps {
@@ -36,7 +36,7 @@ const AnimatedBeamFanOut = ({ reducedMotion = false, className }: AnimatedBeamFa
   return (
     <div className={cn('relative -mt-px hidden h-20 w-full md:block', className)} aria-hidden="true">
       <svg
-        viewBox="0 0 400 80"
+        viewBox="0 0 1000 80"
         preserveAspectRatio="none"
         fill="none"
         className="absolute inset-0 size-full overflow-visible"
@@ -56,7 +56,7 @@ const AnimatedBeamFanOut = ({ reducedMotion = false, className }: AnimatedBeamFa
                 pathLength={100}
                 strokeWidth={2.5}
                 strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
+                strokeLinejoin="round"
                 className={cn('animated-beam-05-pulse', target.beamClass)}
               />
             )}
