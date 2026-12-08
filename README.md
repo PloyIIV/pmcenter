@@ -9,7 +9,7 @@
 - หน้าเว็บเรียงลำดับส่วนหลักเป็น **Hero → Feature Carousel → Why choose this ecosystem → FAQ → CTA → Footer** (`src/App.tsx`)
 - ปุ่ม Demo ใน Hero ใช้ `href="#cta"` เพื่อเลื่อนไปยัง CTA section
 - Hero showcase จำลองหน้าต่าง Safari และมีแผนภาพการเชื่อมต่อ PMCENTER ไปยัง JEAB และ JNITI
-- เส้นเชื่อมบนจอ `md` ขึ้นไปใช้คอมโพเนนต์ `AnimatedBeamFanOut` (`src/components/shadcn-space/animated-beam/animated-beam-05.tsx` และ `animated-beam-05.css`) วาดเส้นโค้ง SVG จากกึ่งกลางขอบล่าง `PMCENTER` ไปยังกึ่งกลางขอบบนของ `JEAB` และ `JNITI` พร้อมจุด Anchor และวงแหวนกระพริบเมื่อลำแสงถึงปลายทาง
+- เส้นเชื่อมบนจอ `md` ขึ้นไปใช้คอมโพเนนต์ `AnimatedBeamFanOut` (`src/components/shadcn-space/animated-beam/animated-beam-05.tsx` และ `animated-beam-05.css`) วาดเส้นประโค้ง SVG จากกึ่งกลางขอบล่าง `PMCENTER` ไปยังกึ่งกลางขอบบนของ `JEAB` และ `JNITI` โดยเส้นประไหลลงอย่างต่อเนื่องตามสีของแต่ละแพลตฟอร์ม
 - Animation ของ beam รองรับ `reducedMotion` prop และ `@media (prefers-reduced-motion: reduce)`
 - รองรับ path alias `@/*` ไปยัง `./src/*` ใน `tsconfig.json` และ `vite.config.ts`
 - เนื้อหาและข้อมูลแบบมีโครงสร้างให้แก้ที่ `src/data/ecosystemData.ts` แทนการ hardcode ใน component
@@ -45,7 +45,7 @@ npm run preview
 
 - **Section-by-Section Skeleton Loading:** แสดง Skeleton ที่สอดคล้องกับเลย์เอาต์ของแต่ละ Section (`NavbarSkeleton`, `HeroSkeleton`, `FeatureCarouselSkeleton`, `EcosystemBenefitsSkeleton`, `FaqSkeleton`, `CtaMasonrySkeleton`, `FooterSkeleton`) พร้อมปุ่ม **"จำลอง Skeleton Loading"** ที่มุมขวาล่างสำหรับทดสอบซ้ำได้ตลอดเวลา
 - **Floating Navbar:** แถบนำทางแบบลอยกึ่งกลาง ซ่อนอัตโนมัติเมื่อเลื่อนลงและแสดงกลับเมื่อเลื่อนขึ้น แสดงเฉพาะโลโก้ PMCENTER พร้อมเมนู Responsive บนมือถือ
-- **Hero Section & Typewriter:** พาดหัวหลักพร้อมแอนิเมชันพิมพ์สลับคำ `PMCENTER` → `JNITI` → `JEAB` จัดกึ่งกลางหน้าจอ กรอบ Hero จำลอง Safari และแสดงเส้น beam เชื่อม PMCENTER ไปยัง JEAB/JNITI แบบ Real-Time
+- **Hero Section & Typewriter:** พาดหัวหลักพร้อมแอนิเมชันพิมพ์สลับคำ `PMCENTER` → `JNITI` → `JEAB` จัดกึ่งกลางหน้าจอ กรอบ Hero จำลอง Safari และแสดงเส้นประไหลเชื่อม PMCENTER ไปยัง JEAB/JNITI แบบ Real-Time
 - **3-Category Apple Cards Carousel:** แบ่งหมวดหมู่แพลตฟอร์มตาม WAI-ARIA `tablist`
   - **PMCENTER:** การ์ด UI Mockup สำหรับงานบริหารส่วนกลางบนเว็บ
   - **JNITI:** การ์ดภาพหน้าจอแอปจริง 6 ฟีเจอร์ (`/images/carousel/jniti-1.webp` – `jniti-6.webp`)

@@ -1,51 +1,52 @@
-.animated-beam-05-pulse {
-  stroke-dasharray: 16 200;
-  stroke-dashoffset: 16;
-  animation: animated-beam-05-flow 3s linear infinite;
+.animated-beam-05-flow {
+  stroke-dasharray: 1.2 1.5;
+  stroke-dashoffset: 0;
+  animation: animated-beam-05-dash-flow 0.95s linear infinite;
 }
 
-/* Every beam leaves the source together and lands on its target */
-@keyframes animated-beam-05-flow {
+.animated-beam-05-static {
+  animation: none;
+  opacity: 0.55;
+}
+
+/* The dashes continuously travel from PMCENTER down to each mobile app */
+@keyframes animated-beam-05-dash-flow {
   0% {
-    stroke-dashoffset: 16;
+    stroke-dashoffset: 0;
   }
-  45%,
   100% {
-    stroke-dashoffset: -100;
+    stroke-dashoffset: -8.1;
   }
 }
 
-/* Target anchor flashes once the beam arrives */
-.animated-beam-05-target-ring {
-  opacity: 0;
-  animation: animated-beam-05-ring 3s ease-out infinite;
+.animated-beam-05-indicator-ring {
+  transform: scale(1);
+  transform-origin: center;
+  opacity: 0.5;
+  animation: animated-beam-05-indicator-ring-pulse 0.85s ease-out infinite;
 }
 
-@keyframes animated-beam-05-ring {
+@keyframes animated-beam-05-indicator-ring-pulse {
   0%,
-  40% {
-    opacity: 0;
+  20% {
+    opacity: 0.8;
     transform: scale(1);
   }
-  44% {
-    opacity: 0.75;
-    transform: scale(1);
-  }
-  70%,
+  75%,
   100% {
     opacity: 0;
-    transform: scale(1.65);
+    transform: scale(3);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animated-beam-05-pulse {
+  .animated-beam-05-flow {
     animation: none;
-    stroke-dasharray: none;
-    opacity: 0.45;
+    opacity: 0.55;
   }
 
-  .animated-beam-05-target-ring {
+  .animated-beam-05-indicator-ring {
+    animation: none;
     display: none;
   }
 }
