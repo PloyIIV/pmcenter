@@ -15,6 +15,10 @@
   }
 }
 
+.hero-surface {
+  background-image: linear-gradient(110deg, #fac92840 0%, #fffffff0 50%, #3b82f640 100%);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -28,4 +32,57 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes benefit-icon-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes benefit-icon-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes benefit-icon-wiggle {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .benefit-icon-float {
+    animation: benefit-icon-float 2.8s ease-in-out infinite;
+  }
+
+  .benefit-icon-breathe {
+    animation: benefit-icon-breathe 2.4s ease-in-out infinite;
+  }
+
+  .benefit-icon-wiggle {
+    animation: benefit-icon-wiggle 2.6s ease-in-out infinite;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .benefit-icon-float,
+  .benefit-icon-breathe,
+  .benefit-icon-wiggle {
+    animation: none;
+  }
 }

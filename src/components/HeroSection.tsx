@@ -20,7 +20,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-gradient-to-b from-sky-50/70 via-white to-white pt-32 pb-16 sm:pt-36 sm:pb-24"
+      className="hero-surface relative overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-24"
     >
       {/* Subtle architectural dot grid backdrop */}
       <div

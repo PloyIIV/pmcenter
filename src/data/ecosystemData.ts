@@ -48,6 +48,8 @@ export interface FaqItem {
   answer: string;
 }
 
+export type MasonryIcon = 'parcel' | 'security' | 'announcement' | 'billing' | 'ticket' | 'privacy';
+
 export interface MasonryCardItem {
   id: string;
   title: string;
@@ -55,9 +57,7 @@ export interface MasonryCardItem {
   tag: string;
   platform: string;
   tone: 'blue' | 'sky' | 'amber' | 'emerald' | 'slate';
-  heightClass: string;
-  imageUrl: string;
-  imageAlt: string;
+  icon: MasonryIcon;
 }
 
 export interface WorkflowStep {
@@ -751,7 +751,7 @@ export const DOWNLOAD_APPS: DownloadApp[] = [
     platform: 'JEAB',
     name: 'JEAB MobileApp',
     role: 'แอปสำหรับผู้อยู่อาศัย / ลูกบ้าน',
-    previewImage: '/images/carousel/jeab-1.webp',
+    previewImage: '/images/benefits/jeab-mobile-phone-cutout.png',
     appStore: 'https://apps.apple.com/us/app/jeab/id6745688827',
     googlePlay: 'https://play.google.com/store/apps/details?id=com.yoursolution.jeab',
   },
@@ -759,7 +759,7 @@ export const DOWNLOAD_APPS: DownloadApp[] = [
     platform: 'JNITI',
     name: 'JNITI MobileApp',
     role: 'แอปสำหรับเจ้าหน้าที่นิติบุคคล',
-    previewImage: '/images/carousel/jniti-1.webp',
+    previewImage: '/images/benefits/jniti-mobile-phone-cutout.png',
     appStore: 'https://apps.apple.com/us/app/jniti/id6747921256',
     googlePlay: 'https://play.google.com/store/apps/details?id=com.yoursolution.niti',
   },
@@ -915,9 +915,7 @@ export const MASONRY_ITEMS: MasonryCardItem[] = [
     tag: 'Parcel Alert',
     platform: 'JNITI → JEAB',
     tone: 'amber',
-    heightClass: 'min-h-[170px]',
-    imageUrl: '/images/carousel/jniti-4.webp',
-    imageAlt: 'หน้าจอจัดการพัสดุของ JNITI',
+    icon: 'parcel',
   },
   {
     id: 'm-2',
@@ -926,9 +924,7 @@ export const MASONRY_ITEMS: MasonryCardItem[] = [
     tag: 'Security',
     platform: 'JGUARD → JEAB',
     tone: 'blue',
-    heightClass: 'min-h-[210px]',
-    imageUrl: '/images/carousel/jeab-4.webp',
-    imageAlt: 'หน้าจอ e-Stamp ของ JEAB',
+    icon: 'security',
   },
   {
     id: 'm-3',
@@ -937,9 +933,7 @@ export const MASONRY_ITEMS: MasonryCardItem[] = [
     tag: 'Announcement',
     platform: 'PMCENTER → JEAB',
     tone: 'sky',
-    heightClass: 'min-h-[180px]',
-    imageUrl: '/images/carousel/jniti-3.webp',
-    imageAlt: 'หน้าจอประกาศข่าวสารของ JNITI',
+    icon: 'announcement',
   },
   {
     id: 'm-4',
@@ -948,9 +942,7 @@ export const MASONRY_ITEMS: MasonryCardItem[] = [
     tag: 'Billing',
     platform: 'PMCENTER → JEAB',
     tone: 'emerald',
-    heightClass: 'min-h-[200px]',
-    imageUrl: '/images/carousel/jeab-3.webp',
-    imageAlt: 'หน้าจอบิลค่าใช้จ่ายของ JEAB',
+    icon: 'billing',
   },
   {
     id: 'm-5',
@@ -959,9 +951,7 @@ export const MASONRY_ITEMS: MasonryCardItem[] = [
     tag: 'Service Ticket',
     platform: 'JEAB → JNITI → PMCENTER',
     tone: 'blue',
-    heightClass: 'min-h-[190px]',
-    imageUrl: '/images/carousel/jniti-2.webp',
-    imageAlt: 'หน้าจอรับเรื่อง Ticket ของ JNITI',
+    icon: 'ticket',
   },
   {
     id: 'm-6',
@@ -970,9 +960,7 @@ export const MASONRY_ITEMS: MasonryCardItem[] = [
     tag: 'Privacy First',
     platform: 'Your Solution Ecosystem',
     tone: 'slate',
-    heightClass: 'min-h-[175px]',
-    imageUrl: '/images/benefits/pmcenter-dashboard-illustration.png',
-    imageAlt: 'ภาพประกอบแดชบอร์ดดูแลโครงการอย่างปลอดภัย',
+    icon: 'privacy',
   },
 ];
 

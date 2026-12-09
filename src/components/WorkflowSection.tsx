@@ -57,21 +57,18 @@ export function WorkflowSection() {
   };
 
   return (
-    <section id="workflow" aria-labelledby="workflow-heading" className="border-y border-slate-100 bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header className="mx-auto max-w-5xl text-center">
-          <span className="inline-flex rounded-full bg-blue-50 px-4 py-1.5 text-xs font-extrabold tracking-wide text-blue-700 uppercase sm:text-sm">
-            {WORKFLOW_SECTION_COPY.eyebrow}
-          </span>
-          <h2 id="workflow-heading" className="mt-5 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+    <section id="workflow" aria-labelledby="workflow-heading" className="border-y border-slate-200/80 bg-slate-50 py-12 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <header className="mx-auto max-w-2xl text-center">
+          <h2 id="workflow-heading" className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
             {WORKFLOW_SECTION_COPY.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-4xl text-base leading-relaxed text-slate-500 sm:text-xl">
+          <p className="mx-auto mt-2.5 max-w-2xl text-xs leading-relaxed text-slate-500 sm:text-sm">
             {WORKFLOW_SECTION_COPY.description}
           </p>
         </header>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+        <div className="mt-8 grid gap-4 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
           <div role="tablist" aria-label="เลือกสถานการณ์การใช้งาน" aria-orientation="vertical" className="space-y-3">
             {WORKFLOW_SCENARIOS.map((scenario, index) => {
               const isActive = scenario.id === activeScenarioId;
@@ -91,27 +88,27 @@ export function WorkflowSection() {
                   onClick={() => selectScenario(index)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                   className={cn(
-                    'grid w-full cursor-pointer grid-cols-[1fr_auto] gap-x-3 gap-y-2 rounded-3xl border p-5 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:items-start sm:px-6',
+                    'grid w-full cursor-pointer grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 rounded-xl border p-3.5 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:items-start sm:px-4',
                     isActive
                       ? 'border-blue-500 bg-white shadow-lg shadow-blue-900/5'
                       : 'border-slate-200 bg-slate-50/70 hover:border-blue-200 hover:bg-white'
                   )}
                 >
-                  <span className="flex items-start gap-2 text-base font-bold leading-snug text-slate-900 sm:text-lg">
-                    <span className={cn('shrink-0 text-lg font-extrabold sm:text-xl', isActive ? 'text-blue-700' : 'text-slate-400')}>
+                  <span className="flex items-start gap-2 text-sm font-bold leading-snug text-slate-900">
+                    <span className={cn('shrink-0 text-sm font-extrabold sm:text-base', isActive ? 'text-blue-700' : 'text-slate-400')}>
                       {index + 1}.
                     </span>
                     <span>{scenario.title}</span>
                   </span>
                   <span
                     className={cn(
-                      'justify-self-end rounded-full px-3 py-1 text-xs font-bold',
+                      'justify-self-end rounded-full px-2 py-0.5 text-[10px] font-bold',
                       TAG_CLASSES[scenario.id]
                     )}
                   >
                     {scenario.tag}
                   </span>
-                  <span className="col-span-2 text-sm leading-relaxed text-slate-500">
+                  <span className="col-span-2 text-[11px] leading-relaxed text-slate-500 sm:text-xs">
                     {scenario.summary}
                   </span>
                 </button>
@@ -123,30 +120,30 @@ export function WorkflowSection() {
             id={`workflow-panel-${activeScenario.id}`}
             role="tabpanel"
             aria-labelledby={`workflow-tab-${activeScenario.id}`}
-            className="rounded-[2rem] border border-slate-200 bg-slate-50 p-5 sm:p-7"
+            className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 sm:p-5"
           >
-            <h3 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">{activeScenario.stageTitle}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate-500 sm:text-base">{activeScenario.stageDescription}</p>
+            <h3 className="text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">{activeScenario.stageTitle}</h3>
+            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 sm:text-xs">{activeScenario.stageDescription}</p>
 
-            <ol className="mt-7 space-y-4">
+            <ol className="mt-4 space-y-2.5">
               {activeScenario.steps.map((step, index) => (
                 <li key={`${activeScenario.id}-${step.platform}`} className="relative">
-                  <article className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <div className="flex items-start gap-3">
-                      <PlatformLogo platform={step.platform} size="lg" className="shrink-0" />
+                  <article className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+                    <div className="flex items-start gap-2.5">
+                      <PlatformLogo platform={step.platform} size="sm" className="shrink-0" />
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                          <span className={cn('text-sm font-extrabold', APP_LABEL_CLASSES[step.platform])}>{step.appLabel}</span>
-                          <span className="text-[11px] font-bold tracking-wide text-slate-400 uppercase">Step {String(index + 1).padStart(2, '0')}</span>
+                          <span className={cn('text-[11px] font-extrabold sm:text-xs', APP_LABEL_CLASSES[step.platform])}>{step.appLabel}</span>
+                          <span className="text-[10px] font-bold tracking-wide text-slate-400 uppercase">Step {String(index + 1).padStart(2, '0')}</span>
                         </div>
-                        <h4 className="mt-1 text-lg font-extrabold leading-snug text-slate-900">{step.title}</h4>
-                        <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.description}</p>
+                        <h4 className="mt-0.5 text-sm font-extrabold leading-snug text-slate-900 sm:text-base">{step.title}</h4>
+                        <p className="mt-1 text-[11px] leading-relaxed text-slate-600 sm:text-xs">{step.description}</p>
                       </div>
                     </div>
                   </article>
                   {index < activeScenario.steps.length - 1 && (
-                    <div className="flex h-5 items-center justify-center text-blue-500" aria-hidden="true">
-                      <ArrowDown className="h-4 w-4" />
+                    <div className="flex h-3 items-center justify-center text-blue-500" aria-hidden="true">
+                      <ArrowDown className="h-3.5 w-3.5" />
                     </div>
                   )}
                 </li>

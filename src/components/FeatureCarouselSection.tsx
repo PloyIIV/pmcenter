@@ -64,7 +64,7 @@ export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionPro
   };
 
   return (
-    <section id="features" className="py-20 sm:py-24">
+    <section id="features" className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="mx-auto max-w-3xl text-center">

@@ -32,9 +32,14 @@ export function HeroSkeleton() {
       role="status"
       aria-busy="true"
       aria-label="กำลังโหลดส่วนแนะนำหลัก"
-      className="mx-auto max-w-6xl px-4 pt-32 pb-16 sm:px-6 lg:px-8"
+      className="hero-surface relative overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-24"
     >
-      <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-40 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_15%,#000_65%,transparent_100%)]"
+      />
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
         <SkeletonBlock className="h-11 w-full max-w-2xl" />
         <SkeletonBlock className="mt-3 h-11 w-4/5 max-w-xl" />
         <SkeletonBlock className="mt-5 h-4 w-full max-w-xl" />
@@ -49,7 +54,7 @@ export function HeroSkeleton() {
           <SkeletonBlock className="h-4 w-44" />
         </div>
       </div>
-      <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-50/80">
+        <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-50/80">
         <div className="flex items-center gap-3 border-b border-slate-200 bg-slate-100 p-4">
           <SkeletonBlock className="h-3 w-12 rounded-full" />
           <SkeletonBlock className="h-8 flex-1 rounded-lg bg-slate-200" />
@@ -58,6 +63,7 @@ export function HeroSkeleton() {
           <SkeletonBlock className="h-48 rounded-2xl" />
           <SkeletonBlock className="h-48 rounded-2xl" />
           <SkeletonBlock className="h-48 rounded-2xl" />
+        </div>
         </div>
       </div>
     </section>
@@ -70,27 +76,29 @@ export function FeatureCarouselSkeleton() {
       role="status"
       aria-busy="true"
       aria-label="กำลังโหลดข้อมูล 3 แพลตฟอร์มหลัก"
-      className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
+      className="bg-white py-20 sm:py-24"
     >
-      <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-        <SkeletonBlock className="h-5 w-28 rounded-full" />
-        <SkeletonBlock className="mt-4 h-9 w-80 max-w-full" />
-        <SkeletonBlock className="mt-3 h-4 w-96 max-w-full" />
-        <div className="mt-8 flex flex-wrap justify-center gap-2 rounded-full border border-slate-200 bg-slate-50 p-1.5">
-          <SkeletonBlock className="h-10 w-32 rounded-full" />
-          <SkeletonBlock className="h-10 w-28 rounded-full" />
-          <SkeletonBlock className="h-10 w-28 rounded-full" />
-        </div>
-      </div>
-      <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="rounded-3xl border border-slate-200 bg-white p-6">
-            <SkeletonBlock className="h-5 w-24 rounded-full" />
-            <SkeletonBlock className="mt-4 h-6 w-3/4" />
-            <SkeletonBlock className="mt-2 h-4 w-full" />
-            <SkeletonBlock className="mt-6 h-52 w-full rounded-2xl" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+          <SkeletonBlock className="h-5 w-28 rounded-full" />
+          <SkeletonBlock className="mt-4 h-9 w-80 max-w-full" />
+          <SkeletonBlock className="mt-3 h-4 w-96 max-w-full" />
+          <div className="mt-8 flex flex-wrap justify-center gap-2 rounded-full border border-slate-200 bg-slate-50 p-1.5">
+            <SkeletonBlock className="h-10 w-32 rounded-full" />
+            <SkeletonBlock className="h-10 w-28 rounded-full" />
+            <SkeletonBlock className="h-10 w-28 rounded-full" />
           </div>
-        ))}
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="rounded-3xl border border-slate-200 bg-white p-6">
+              <SkeletonBlock className="h-5 w-24 rounded-full" />
+              <SkeletonBlock className="mt-4 h-6 w-3/4" />
+              <SkeletonBlock className="mt-2 h-4 w-full" />
+              <SkeletonBlock className="mt-6 h-52 w-full rounded-2xl" />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -102,40 +110,39 @@ export function WorkflowSkeleton() {
       role="status"
       aria-busy="true"
       aria-label="กำลังโหลดขั้นตอนการทำงานเชื่อมโยง"
-      className="border-y border-slate-100 bg-white py-20 sm:py-24"
+      className="border-y border-slate-200/80 bg-slate-50 py-12 sm:py-16"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <SkeletonBlock className="h-7 w-52 rounded-full" />
-          <SkeletonBlock className="mt-5 h-10 w-full max-w-2xl" />
-          <SkeletonBlock className="mt-4 h-5 w-full max-w-3xl" />
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+          <SkeletonBlock className="h-8 w-full max-w-lg" />
+          <SkeletonBlock className="mt-2.5 h-3.5 w-full max-w-xl" />
         </div>
-        <div className="mt-12 grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="mt-8 grid gap-4 lg:grid-cols-[0.92fr_1.08fr]">
           <div className="space-y-3">
             {[1, 2, 3, 4].map((item) => (
-              <div key={item} className="rounded-3xl border border-slate-200 bg-slate-50/70 p-5 sm:px-6">
+              <div key={item} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 sm:px-4">
                 <div className="flex items-start justify-between gap-4">
-                  <SkeletonBlock className="h-6 w-3/5" />
-                  <SkeletonBlock className="h-7 w-24 rounded-full" />
+                  <SkeletonBlock className="h-4 w-3/5" />
+                  <SkeletonBlock className="h-5 w-16 rounded-full" />
                 </div>
-                <SkeletonBlock className="mt-3 h-4 w-full" />
-                <SkeletonBlock className="mt-2 h-4 w-4/5" />
+                <SkeletonBlock className="mt-1.5 h-3 w-full" />
+                <SkeletonBlock className="mt-1 h-3 w-4/5" />
               </div>
             ))}
           </div>
-          <div className="rounded-[2rem] border border-slate-200 bg-slate-50 p-5 sm:p-7">
-            <SkeletonBlock className="h-9 w-3/4" />
-            <SkeletonBlock className="mt-4 h-4 w-full" />
-            <SkeletonBlock className="mt-2 h-4 w-4/5" />
-            <div className="mt-7 space-y-4">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 sm:p-5">
+            <SkeletonBlock className="h-7 w-3/4" />
+            <SkeletonBlock className="mt-2 h-3 w-full" />
+            <SkeletonBlock className="mt-1 h-3 w-4/5" />
+            <div className="mt-4 space-y-2.5">
               {[1, 2, 3].map((item) => (
-                <div key={item} className="rounded-3xl border border-slate-200 bg-white p-5">
-                  <div className="flex gap-3">
-                    <SkeletonBlock className="h-12 w-12 shrink-0 rounded-2xl" />
+                <div key={item} className="rounded-xl border border-slate-200 bg-white p-3">
+                  <div className="flex gap-2.5">
+                    <SkeletonBlock className="h-7 w-7 shrink-0 rounded-lg" />
                     <div className="flex-1">
-                      <SkeletonBlock className="h-4 w-32" />
-                      <SkeletonBlock className="mt-3 h-5 w-4/5" />
-                      <SkeletonBlock className="mt-2 h-4 w-full" />
+                      <SkeletonBlock className="h-3 w-24" />
+                      <SkeletonBlock className="mt-1.5 h-3.5 w-4/5" />
+                      <SkeletonBlock className="mt-1 h-3 w-full" />
                     </div>
                   </div>
                 </div>
@@ -179,24 +186,33 @@ export function FaqSkeleton() {
 
 export function CtaMasonrySkeleton() {
   return (
-    <section role="status" aria-busy="true" aria-label="กำลังโหลดส่วนเริ่มต้นใช้งาน" className="bg-slate-950 py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      role="status"
+      aria-busy="true"
+      aria-label="กำลังโหลดส่วนเริ่มต้นใช้งาน"
+      className="relative overflow-hidden bg-white py-20 sm:py-24"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-40 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_15%,#000_65%,transparent_100%)]"
+      />
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <SkeletonBlock className="h-4 w-36 rounded-full bg-slate-800" />
-          <SkeletonBlock className="mt-4 h-10 w-96 max-w-full bg-slate-800" />
-          <SkeletonBlock className="mt-3 h-4 w-80 max-w-full bg-slate-800" />
+          <SkeletonBlock className="h-4 w-36 rounded-full bg-amber-100" />
+          <SkeletonBlock className="mt-4 h-10 w-96 max-w-full" />
+          <SkeletonBlock className="mt-3 h-4 w-80 max-w-full" />
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <SkeletonBlock className="h-12 w-48 rounded-xl bg-slate-800" />
-            <SkeletonBlock className="h-12 w-40 rounded-xl bg-slate-800" />
+            <SkeletonBlock className="h-12 w-48 rounded-full bg-blue-100" />
+            <SkeletonBlock className="h-12 w-40 rounded-full" />
           </div>
         </div>
         <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="min-h-[470px] rounded-3xl border border-slate-800 bg-white/[0.035] p-5">
-              <SkeletonBlock className="h-12 w-12 rounded-2xl bg-slate-800" />
-              <SkeletonBlock className="mt-3 h-5 w-40 bg-slate-800" />
-              <SkeletonBlock className="mt-6 h-60 w-full rounded-2xl bg-slate-800" />
-              <SkeletonBlock className="mt-5 h-11 w-full rounded-xl bg-slate-800" />
+            <div key={i} className="min-h-[400px] rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-lg shadow-slate-900/5">
+              <SkeletonBlock className="h-12 w-12 rounded-2xl" />
+              <SkeletonBlock className="mt-3 h-5 w-40" />
+              <SkeletonBlock className="mt-5 h-56 w-full rounded-2xl sm:h-60" />
+              <SkeletonBlock className="mt-4 h-11 w-full rounded-xl bg-slate-300" />
             </div>
           ))}
         </div>
@@ -207,39 +223,28 @@ export function CtaMasonrySkeleton() {
 
 export function EcosystemBenefitsSkeleton() {
   return (
-    <section role="status" aria-busy="true" aria-label="กำลังโหลดจุดเด่นของระบบ" className="border-t border-amber-100 bg-[#f7f4ed] py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <SkeletonBlock className="h-4 w-52 rounded-full" />
-            <SkeletonBlock className="mt-4 h-11 w-full max-w-xl" />
-            <SkeletonBlock className="mt-2 h-11 w-4/5 max-w-lg" />
-          </div>
-          <div className="lg:col-span-5">
-            <SkeletonBlock className="h-4 w-full max-w-md" />
-            <SkeletonBlock className="mt-2 h-4 w-4/5 max-w-sm" />
-            <SkeletonBlock className="mt-5 h-11 w-52 rounded-xl" />
-          </div>
+    <section role="status" aria-busy="true" aria-label="กำลังโหลดจุดเด่นของระบบ" className="border-t border-slate-100 bg-white py-7 sm:py-10">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <SkeletonBlock className="mx-auto h-8 w-3/4 max-w-lg" />
+          <SkeletonBlock className="mx-auto mt-3 h-4 w-full max-w-xl" />
+          <SkeletonBlock className="mx-auto mt-2 h-4 w-3/4 max-w-lg" />
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
-          {[
-            'lg:col-span-7',
-            'lg:col-span-5',
-            'lg:col-span-4',
-            'lg:col-span-4',
-            'lg:col-span-4',
-            'lg:col-span-12',
-          ].map((span, i) => (
-            <div key={i} className={`${span} overflow-hidden rounded-3xl border border-slate-200 bg-white`}>
-              <SkeletonBlock className={`${i < 2 ? 'h-60' : i === 5 ? 'h-56' : 'h-40'} w-full rounded-none`} />
-              <div className="p-5 sm:p-6">
-                <SkeletonBlock className="h-5 w-24 rounded-full" />
-                <SkeletonBlock className="mt-4 h-5 w-3/4" />
-                <SkeletonBlock className="mt-2 h-4 w-full" />
-                <SkeletonBlock className="mt-2 h-4 w-2/3" />
+        <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(17rem,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
+          <div className="flex min-h-80 items-center justify-center sm:min-h-[27rem] lg:min-h-[35rem]">
+            <SkeletonBlock className="h-80 w-48 rounded-3xl sm:h-[27rem] sm:w-64 lg:h-[33rem] lg:w-72" />
+          </div>
+          <div>
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="flex min-h-[76px] items-center gap-3 py-3 first:pt-0 last:pb-0 sm:gap-4 sm:py-3.5">
+                <SkeletonBlock className="my-2 size-12 shrink-0 rounded-xl sm:size-14" />
+                <div className="min-w-0 flex-1">
+                  <SkeletonBlock className="h-4 w-3/5" />
+                  <SkeletonBlock className="mt-2 h-3 w-full" />
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

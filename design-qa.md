@@ -64,4 +64,85 @@
 
 - Pass 2: reviewed source content, desktop and mobile renders, all scenario switches, keyboard controls, and browser console (no warnings or errors).
 
+## Hero-aligned scale refinement
+
+- Pass 3: reduced the width, heading scale, card density, image heights, and vertical spacing in Workflow and Why choose this ecosystem to sit below the Hero's visual weight.
+- The Download section now uses the same `sky-50 → white` gradient and dot-grid background treatment as the Hero, with light platform cards and contrast-checked controls.
+- Reviewed the updated sections at 1440 × 1080 and 390 × 844. No clipping, horizontal overflow, console warnings, or console errors were observed.
+
+## Compact sections and mobile-device refinement
+
+- Pass 4: removed the Workflow and ecosystem eyebrow labels, then reduced the heading, card, and media scale again at 1440 × 1080 and 390 × 844.
+- JEAB and JNITI now use device mockups grounded in their actual application screens inside dark preview panels; their App Store and Google Play controls share the same dark treatment.
+- No clipping, horizontal overflow, console warnings, or console errors were observed.
+- P3 (intentional): the outer download cards remain light to preserve the previous Hero-aligned surface direction; the new dark mobile treatment is scoped to their internal preview panels.
+
+## Animated icon bento refinement
+
+- Pass 5: replaced the six ecosystem card images with feature-specific animated icons and reduced the Bento width, media height, card padding, and gaps.
+- The icon loops use only `transform` and `opacity`, use CSS keyframes rather than per-frame React work, and are disabled through both `useReducedMotion()` and `prefers-reduced-motion`.
+- Reviewed at 1440 × 1080 and 390 × 844: six cards contain no raster image, no horizontal overflow, 18 lightweight icon animation layers are active, and the console is clean.
+
+## Transparent phone preview refinement
+
+- Pass 6: replaced the black-backed JEAB and JNITI phone images with transparent-alpha cutouts and removed the mobile preview panels' dark fill and border.
+- The new project assets are `/public/images/benefits/jeab-mobile-phone-cutout.png` and `/public/images/benefits/jniti-mobile-phone-cutout.png`; the original black-backed assets remain untouched.
+- Reviewed at 1440 × 1080 and 390 × 844: both transparent previews render correctly, no black panel remains behind either phone, no horizontal overflow occurs, and the console is clean.
+
+Final result: passed
+
+## Alternating surfaces and compact download cards
+
+**Comparison target**
+
+- Source visual truth: `/Users/ployiiv/Desktop/Screenshot 2569-12-09 at 14.16.17.png` (`1614 × 1472` px) for the existing download composition, plus `/Users/ployiiv/Desktop/Screenshot 2569-12-09 at 14.23.20.png` (`2324 × 1372` px) for the soft two-colour Hero surface.
+- Implementation: `http://127.0.0.1:5173/`, reviewed with tool-managed browser captures at `1440 × 1000` and `423 × 725` CSS px. The browser screenshot API does not expose filesystem paths.
+- State: normal loaded state; no hover, focus, or interaction state is required for this comparison.
+
+**Visual result**
+
+- Hero uses the requested `#FAC928` and `#3B82F6` endpoints as a low-contrast, left-to-right background surface with a near-white center, preserving contrast for the dark headline and blue primary action.
+- Section canvases now alternate through the content journey: white Features, light-gray Workflow, white Ecosystem, light-gray FAQ, and white Download. This separates adjacent areas without adding heavy borders.
+- The Download cards keep the existing app names, real previews, and conversion controls, but reduce media height to `240px` at desktop and `224px` at narrow mobile widths. At desktop, all three cards align at `466px` tall rather than carrying unused vertical space.
+- On mobile, the JEAB and JNITI cards remain `450px` tall for their two download actions, while PMCENTER is `400px` tall for its single action; all three keep a consistent `224px` media block and no content is cropped.
+
+**Verification**
+
+- Production build passed: `npm run build`.
+- Browser-computed Hero surface: `linear-gradient(110deg, rgba(250, 201, 40, 0.25) 0%, rgba(255, 255, 255, 0.94) 50%, rgba(59, 130, 246, 0.25) 100%)`.
+- Browser-computed section surfaces confirm white Features/Download and light-gray Workflow/FAQ. Desktop and mobile visual checks showed no overlap, clipping, horizontal overflow, or loss of text contrast.
+- Hero, Feature Carousel, Workflow, Ecosystem, and Download skeletons preserve the updated surface and structural hierarchy, including the Hero and Download dot pattern.
+
+**Findings**
+
+- No P0, P1, or P2 visual fidelity issues found.
+- P3 (intentional): the first reference depicts taller Download cards; the final implementation is deliberately shorter, matching the explicit request while preserving every app preview and action.
+
+Final result: passed
+
+## Phone-led ecosystem reference adaptation
+
+**Comparison target**
+
+- Source visual truth: `/Users/ployiiv/Desktop/Screenshot 2569-12-09 at 12.38.37.png` (`1644 × 1150` px).
+- Implementation: `http://127.0.0.1:5173/#ecosystem-benefits-heading`, inspected in the browser at `1440 × 1080` and `390 × 844` CSS px. The desktop section capture measured `1440 × 806` CSS px.
+- State: initial loaded section with the normal-motion variant; no hover, focus, or interaction state required for the reference comparison.
+
+**Visual result**
+
+- The section keeps the reference's airy white canvas, compact centered heading block, and visual device-led hierarchy.
+- Per the explicit request, the JEAB phone is placed on the left at desktop width and all six ecosystem features form one readable list on the right. This intentionally replaces the reference's three-items-per-side composition.
+- Each list item uses a compact coloured animated icon, a platform label, and supporting copy. At mobile width the phone moves above the six items, with no horizontal overflow.
+- The loading skeleton now mirrors the same heading, phone, and six-row feature structure.
+
+**Verification**
+
+- Production build passed: `npm run build`.
+- Desktop and mobile browser checks passed: phone/list desktop ordering, six animated icons, responsive stacking, no horizontal overflow, and no console warnings or errors.
+
+**Findings**
+
+- No P0, P1, or P2 visual issues found.
+- P3 / intentional adaptation: the source centers its phone and splits features 3/3; the final layout follows the requested phone-left, six-features-right direction instead.
+
 Final result: passed
