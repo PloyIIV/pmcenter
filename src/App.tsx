@@ -9,6 +9,7 @@ import { FeatureCarouselSection } from './components/FeatureCarouselSection';
 import { FloatingNavbar } from './components/FloatingNavbar';
 import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
+import { WorkflowSection } from './components/WorkflowSection';
 import {
   CtaMasonrySkeleton,
   EcosystemBenefitsSkeleton,
@@ -17,6 +18,7 @@ import {
   FooterSkeleton,
   HeroSkeleton,
   NavbarSkeleton,
+  WorkflowSkeleton,
 } from './components/Skeletons';
 
 const INITIAL_LOAD_MS = 1000;
@@ -46,6 +48,8 @@ export function App() {
           ) : (
             <FeatureCarouselSection onOpenDemo={() => setDemoModalOpen(true)} />
           )}
+
+          {isLoading ? <WorkflowSkeleton /> : <WorkflowSection />}
 
           {isLoading ? <EcosystemBenefitsSkeleton /> : <EcosystemBenefitsSection />}
 

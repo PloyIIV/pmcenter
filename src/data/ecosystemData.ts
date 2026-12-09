@@ -56,6 +56,25 @@ export interface MasonryCardItem {
   platform: string;
   tone: 'blue' | 'sky' | 'amber' | 'emerald' | 'slate';
   heightClass: string;
+  imageUrl: string;
+  imageAlt: string;
+}
+
+export interface WorkflowStep {
+  platform: PlatformKey;
+  appLabel: string;
+  title: string;
+  description: string;
+}
+
+export interface WorkflowScenario {
+  id: string;
+  title: string;
+  tag: string;
+  summary: string;
+  stageTitle: string;
+  stageDescription: string;
+  steps: WorkflowStep[];
 }
 
 const BASE_IMG_URL = 'https://jeabapp-webpage-f4bah5aze6awgzfp.southeastasia-01.azurewebsites.net';
@@ -69,6 +88,7 @@ export const BRAND_ASSETS = {
 export const NAV_LINKS = [
   { name: 'หน้าแรก', href: '#hero' },
   { name: '3 แพลตฟอร์มหลัก', href: '#features' },
+  { name: 'การทำงานเชื่อมโยง', href: '#workflow' },
   { name: 'คำถามพบบ่อย', href: '#faq' },
   { name: 'ดาวน์โหลด & นัดชม', href: '#cta' },
 ];
@@ -719,9 +739,11 @@ export interface DownloadApp {
   platform: PlatformKey;
   name: string;
   role: string;
+  previewImage: string;
   appStore?: string;
   googlePlay?: string;
   browserAccess?: boolean;
+  browserUrl?: string;
 }
 
 export const DOWNLOAD_APPS: DownloadApp[] = [
@@ -729,6 +751,7 @@ export const DOWNLOAD_APPS: DownloadApp[] = [
     platform: 'JEAB',
     name: 'JEAB MobileApp',
     role: 'แอปสำหรับผู้อยู่อาศัย / ลูกบ้าน',
+    previewImage: '/images/carousel/jeab-1.webp',
     appStore: 'https://apps.apple.com/us/app/jeab/id6745688827',
     googlePlay: 'https://play.google.com/store/apps/details?id=com.yoursolution.jeab',
   },
@@ -736,6 +759,7 @@ export const DOWNLOAD_APPS: DownloadApp[] = [
     platform: 'JNITI',
     name: 'JNITI MobileApp',
     role: 'แอปสำหรับเจ้าหน้าที่นิติบุคคล',
+    previewImage: '/images/carousel/jniti-1.webp',
     appStore: 'https://apps.apple.com/us/app/jniti/id6747921256',
     googlePlay: 'https://play.google.com/store/apps/details?id=com.yoursolution.niti',
   },
@@ -743,7 +767,9 @@ export const DOWNLOAD_APPS: DownloadApp[] = [
     platform: 'PMCENTER',
     name: 'PMCENTER WebApp',
     role: 'ระบบบริหารจัดการส่วนกลางสำหรับโครงการ',
+    previewImage: '/images/benefits/pmcenter-dashboard-illustration.png',
     browserAccess: true,
+    browserUrl: 'https://pmcenter.yoursolution.co.th',
   },
 ];
 
@@ -760,6 +786,127 @@ export const ECOSYSTEM_BENEFITS_COPY = {
   description: 'เชื่อมข้อมูล งานหน้างาน และประสบการณ์ของลูกบ้านให้ทำงานต่อเนื่องใน Ecosystem เดียว',
 };
 
+export const WORKFLOW_SECTION_COPY = {
+  eyebrow: 'SEAMLESS WORKFLOW',
+  title: 'เห็นภาพการทำงานเชื่อมโยงในสถานการณ์จริง',
+  description: 'คลิกเลือกสถานการณ์ประจำวันภายในโครงการ เพื่อดูว่า PMCENTER, JNITI และ JEAB ทำงานประสานกันอย่างไร',
+};
+
+export const WORKFLOW_SCENARIOS: WorkflowScenario[] = [
+  {
+    id: 'parcel',
+    title: 'พัสดุมาส่งถึงลูกบ้าน (รวมถึงนอกเวลาทำการ)',
+    tag: 'Parcel',
+    summary: 'ลดปัญหาพัสดุตกค้างและการแจ้งเตือนตกหล่นตั้งแต่จุดรับพัสดุจนถึงมือเจ้าของห้อง',
+    stageTitle: 'เมื่อมีพัสดุมาส่งถึงลูกบ้านที่โครงการ',
+    stageDescription: 'ข้อมูลซิงก์อัตโนมัติระหว่างเจ้าหน้าที่และผู้อยู่อาศัย รองรับทั้งพัสดุในเวลาและนอกเวลาทำการ',
+    steps: [
+      {
+        platform: 'JNITI',
+        appLabel: 'JNITI MobileApp',
+        title: 'เจ้าหน้าที่นิติฯ บันทึกรับพัสดุหน้างาน',
+        description: 'ลงทะเบียนพัสดุเข้าห้องพักผ่านสมาร์ทโฟนได้อย่างรวดเร็ว ไม่ต้องเขียนสมุดกระดาษแบบเดิม',
+      },
+      {
+        platform: 'PMCENTER',
+        appLabel: 'PMCENTER WebApp',
+        title: 'ระบบส่วนกลางจัดเก็บประวัติและสถานะพัสดุ',
+        description: 'ซิงก์รายการพัสดุเข้าสู่ฐานข้อมูลโครงการ ตรวจสอบรายการค้างรับหรือประวัติย้อนหลังได้ทันที',
+      },
+      {
+        platform: 'JEAB',
+        appLabel: 'JEAB MobileApp',
+        title: 'แจ้งเตือนตรงถึงสมาร์ทโฟนลูกบ้านทันที',
+        description: 'ผู้อยู่อาศัยทราบทันทีเมื่อมีพัสดุมาส่ง เช็กรายละเอียดและสถานะพัสดุนอกเวลาทำการได้สะดวก',
+      },
+    ],
+  },
+  {
+    id: 'security',
+    title: 'ผู้มาติดต่อขอเข้าพบ & ประทับตรา e-Stamp',
+    tag: 'Security',
+    summary: 'ยกระดับความปลอดภัย ลดการใช้บัตรกระดาษและตราประทับแบบเดิม พร้อมประวัติตรวจสอบได้',
+    stageTitle: 'เมื่อมีผู้มาติดต่อขอเข้าพบลูกบ้านภายในโครงการ',
+    stageDescription: 'เสริมสร้างความปลอดภัยด้วยการยืนยันตัวตนและตราประทับอิเล็กทรอนิกส์ (e-Stamp)',
+    steps: [
+      {
+        platform: 'JNITI',
+        appLabel: 'JNITI / จุดดูแลความปลอดภัย',
+        title: 'บันทึกข้อมูลผู้มาติดต่อและแจ้งเตือนห้องพัก',
+        description: 'ส่งคำขอเข้าพบหรือแจ้งเตือนผู้มาติดต่อเข้าสู่ระบบนิติบุคคลแบบเรียลไทม์',
+      },
+      {
+        platform: 'JEAB',
+        appLabel: 'JEAB MobileApp',
+        title: 'ลูกบ้านรับแจ้งเตือนและประทับตรา e-Stamp',
+        description: 'เจ้าของห้องรับทราบทันทีที่มีผู้มาติดต่อ และกดประทับตราอิเล็กทรอนิกส์ผ่านแอปได้อย่างปลอดภัย',
+      },
+      {
+        platform: 'PMCENTER',
+        appLabel: 'PMCENTER WebApp',
+        title: 'จัดเก็บประวัติเข้า-ออกเพื่อความโปร่งใส',
+        description: 'สำนักงานนิติบุคคลเรียกดูรายงานสรุปผู้มาติดต่อเพื่อมาตรฐานความปลอดภัยของโครงการได้',
+      },
+    ],
+  },
+  {
+    id: 'billing',
+    title: 'แจ้งข่าวสารส่วนกลาง & รายการบิลค่าใช้จ่าย',
+    tag: 'Billing & PR',
+    summary: 'สื่อสารประกาศสำคัญและแจ้งบิลตรงถึงสมาร์ทโฟนลูกบ้าน ชำระสะดวกด้วยการคัดลอกเลขบัญชี',
+    stageTitle: 'เมื่อนิติบุคคลออกประกาศสำคัญหรือแจ้งรายการบิล',
+    stageDescription: 'ลดการใช้กระดาษติดบอร์ดและใบแจ้งหนี้สูญหาย ส่งข้อมูลตรงถึงเจ้าของร่วมทุกยูนิต',
+    steps: [
+      {
+        platform: 'PMCENTER',
+        appLabel: 'PMCENTER WebApp',
+        title: 'ฝ่ายบริหารจัดทำประกาศและรายการบิลจากส่วนกลาง',
+        description: 'ตั้งค่าข่าวสารประชาสัมพันธ์โครงการและข้อมูลบิลค่าใช้จ่ายรายยูนิตบนหน้าเว็บอย่างแม่นยำ',
+      },
+      {
+        platform: 'JNITI',
+        appLabel: 'JNITI MobileApp',
+        title: 'เจ้าหน้าที่นิติฯ อัปเดตข่าวสารเร่งด่วนได้ทุกที่',
+        description: 'กรณีมีแจ้งเตือนหน้างาน เช่น ปิดปรับปรุงน้ำ-ไฟชั่วคราว สามารถส่งแจ้งข่าวสารผ่านมือถือได้ทันที',
+      },
+      {
+        platform: 'JEAB',
+        appLabel: 'JEAB MobileApp',
+        title: 'ลูกบ้านเปิดอ่านประกาศและคัดลอกเลขบัญชีชำระบิล',
+        description: 'ตรวจสอบยอดบิลพร้อมกดคัดลอกเลขบัญชีธนาคารได้ในแตะเดียว สะดวกและลดความผิดพลาด',
+      },
+    ],
+  },
+  {
+    id: 'service-ticket',
+    title: 'ลูกบ้านเปิด Ticket แจ้งเรื่องถึงนิติบุคคล',
+    tag: 'Service Ticket',
+    summary: 'เปลี่ยนการแจ้งเรื่องทางแชตที่ตกหล่นง่าย ให้เป็นระบบ Ticket ที่ติดตามสถานะได้ทั้งสองฝ่าย',
+    stageTitle: 'เมื่อลูกบ้านต้องการแจ้งเรื่องซ่อมบำรุงหรือประสานงานนิติฯ',
+    stageDescription: 'จัดระเบียบคำร้องทุกเรื่องให้ติดตามสถานะได้ชัดเจน สร้างความประทับใจในการดูแลลูกบ้าน',
+    steps: [
+      {
+        platform: 'JEAB',
+        appLabel: 'JEAB MobileApp',
+        title: 'ผู้อยู่อาศัยเปิดเรื่องผ่านเมนู Ticket',
+        description: 'ส่งรายละเอียดเรื่องที่ต้องการแจ้งหรือขอความช่วยเหลือถึงนิติบุคคลได้ตลอดเวลาผ่านแอป',
+      },
+      {
+        platform: 'JNITI',
+        appLabel: 'JNITI MobileApp',
+        title: 'ทีมนิติบุคคลรับเรื่องและเข้าตรวจสอบหน้างาน',
+        description: 'เจ้าหน้าที่เห็นรายการแจ้งเรื่องและประสานงานแก้ไขได้อย่างฉับไวไม่ตกหล่น',
+      },
+      {
+        platform: 'PMCENTER',
+        appLabel: 'PMCENTER WebApp',
+        title: 'ผู้จัดการโครงการติดตามภาพรวมการให้บริการ',
+        description: 'รวบรวมประวัติการเปิด-ปิด Ticket เพื่อยกระดับคุณภาพการบริหารจัดการส่วนกลางในระยะยาว',
+      },
+    ],
+  },
+];
+
 export const MASONRY_ITEMS: MasonryCardItem[] = [
   {
     id: 'm-1',
@@ -769,6 +916,8 @@ export const MASONRY_ITEMS: MasonryCardItem[] = [
     platform: 'JNITI → JEAB',
     tone: 'amber',
     heightClass: 'min-h-[170px]',
+    imageUrl: '/images/carousel/jniti-4.webp',
+    imageAlt: 'หน้าจอจัดการพัสดุของ JNITI',
   },
   {
     id: 'm-2',
@@ -778,6 +927,8 @@ export const MASONRY_ITEMS: MasonryCardItem[] = [
     platform: 'JGUARD → JEAB',
     tone: 'blue',
     heightClass: 'min-h-[210px]',
+    imageUrl: '/images/carousel/jeab-4.webp',
+    imageAlt: 'หน้าจอ e-Stamp ของ JEAB',
   },
   {
     id: 'm-3',
@@ -787,6 +938,8 @@ export const MASONRY_ITEMS: MasonryCardItem[] = [
     platform: 'PMCENTER → JEAB',
     tone: 'sky',
     heightClass: 'min-h-[180px]',
+    imageUrl: '/images/carousel/jniti-3.webp',
+    imageAlt: 'หน้าจอประกาศข่าวสารของ JNITI',
   },
   {
     id: 'm-4',
@@ -796,6 +949,8 @@ export const MASONRY_ITEMS: MasonryCardItem[] = [
     platform: 'PMCENTER → JEAB',
     tone: 'emerald',
     heightClass: 'min-h-[200px]',
+    imageUrl: '/images/carousel/jeab-3.webp',
+    imageAlt: 'หน้าจอบิลค่าใช้จ่ายของ JEAB',
   },
   {
     id: 'm-5',
@@ -805,6 +960,8 @@ export const MASONRY_ITEMS: MasonryCardItem[] = [
     platform: 'JEAB → JNITI → PMCENTER',
     tone: 'blue',
     heightClass: 'min-h-[190px]',
+    imageUrl: '/images/carousel/jniti-2.webp',
+    imageAlt: 'หน้าจอรับเรื่อง Ticket ของ JNITI',
   },
   {
     id: 'm-6',
@@ -814,6 +971,8 @@ export const MASONRY_ITEMS: MasonryCardItem[] = [
     platform: 'Your Solution Ecosystem',
     tone: 'slate',
     heightClass: 'min-h-[175px]',
+    imageUrl: '/images/benefits/pmcenter-dashboard-illustration.png',
+    imageAlt: 'ภาพประกอบแดชบอร์ดดูแลโครงการอย่างปลอดภัย',
   },
 ];
 
