@@ -16,7 +16,46 @@
 }
 
 .hero-surface {
-  background-image: linear-gradient(110deg, #fac92840 0%, #fffffff0 50%, #3b82f640 100%);
+  background-color: #eef7ff;
+}
+
+.hero-artwork,
+.hero-artwork-blur {
+  background-image: url('/images/hero/pmcenter-smart-buildings-background.png');
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+}
+
+.hero-artwork {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 34vw, rgb(0 0 0 / 0.55) 42vw, transparent 50vw);
+  mask-image: linear-gradient(to bottom, #000 0, #000 34vw, rgb(0 0 0 / 0.55) 42vw, transparent 50vw);
+}
+
+.hero-artwork-blur {
+  filter: blur(18px);
+  opacity: 0.5;
+  transform: scale(1.025);
+  transform-origin: center top;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 27vw, #000 38vw, transparent 50vw);
+  mask-image: linear-gradient(to bottom, transparent 27vw, #000 38vw, transparent 50vw);
+}
+
+@media (max-width: 639px) {
+  .hero-artwork,
+  .hero-artwork-blur {
+    background-size: auto 28rem;
+  }
+
+  .hero-artwork {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 14rem, rgb(0 0 0 / 0.55) 20rem, transparent 28rem);
+    mask-image: linear-gradient(to bottom, #000 0, #000 14rem, rgb(0 0 0 / 0.55) 20rem, transparent 28rem);
+  }
+
+  .hero-artwork-blur {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 10rem, #000 18rem, transparent 28rem);
+    mask-image: linear-gradient(to bottom, transparent 10rem, #000 18rem, transparent 28rem);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

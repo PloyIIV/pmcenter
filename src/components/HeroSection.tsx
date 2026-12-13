@@ -22,12 +22,8 @@ export function HeroSection() {
       id="hero"
       className="hero-surface relative overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-24"
     >
-      {/* Subtle architectural dot grid backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-40 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_15%,#000_65%,transparent_100%)]"
-      />
-
+      <div aria-hidden="true" className="hero-artwork-blur pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="hero-artwork pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Centered Copy */}
         <motion.div

@@ -146,3 +146,67 @@ Final result: passed
 - P3 / intentional adaptation: the source centers its phone and splits features 3/3; the final layout follows the requested phone-left, six-features-right direction instead.
 
 Final result: passed
+
+## PMCENTER smart-buildings Hero artwork
+
+**Comparison target**
+
+- Source visual truth: `/Users/ployiiv/Downloads/PMCENTER-Hero-03-Background.png` (`1774 × 887` px) and `/Users/ployiiv/Downloads/PMCENTER-Hero-03-Mockup.png` (`1024 × 508` px).
+- Implementation: `http://127.0.0.1:5173/`; browser-rendered Hero captures were taken through the tool-managed screenshot stream at `1024 × 508` CSS px for the desktop comparison and `423 × 725` CSS px for mobile. The browser screenshot API does not expose a filesystem screenshot path.
+- State: initial loaded Hero, plus the existing skeleton-loading simulation. The desktop capture uses the same `1024 × 508` dimensions as the supplied mockup, with no density scaling.
+
+**Full-view comparison**
+
+- The supplied city artwork now spans the Hero width behind the existing navigation, live headline, calls to action, and Safari-style ecosystem showcase.
+- At the mockup-matched desktop viewport, the left low-rise buildings, central light opening, and right high-rise buildings retain the same visual roles as the source. The Hero's existing larger heading and cycling platform name remain intentional product behavior rather than static mockup text.
+- On mobile, the artwork increases to `auto 28rem` so its sky and city context continue behind the copy and actions without a hard early edge. No horizontal overflow was observed.
+
+**Focused checks**
+
+- Fonts and typography: the existing Plus Jakarta Sans / Noto Sans Thai hierarchy, dark headline, and blue action remain legible over the source image's bright center.
+- Spacing and layout rhythm: the fixed navigation, centered copy, actions, trust points, and Safari frame remain in their existing positions; no new gaps or overlap were introduced.
+- Colors and tokens: the source artwork supplies the soft blue sky and bright center, replacing the previous yellow-blue gradient and dot texture without adding competing overlays.
+- Image quality and asset fidelity: the supplied `1774 × 887` PNG is served directly from `/images/hero/pmcenter-smart-buildings-background.png` with `background-size: 100% auto` at desktop, preserving its native aspect ratio.
+- Copy and content: all Hero copy, navigation, links, and real-time ecosystem content remain unchanged.
+
+**Verification**
+
+- `npm run build` passed and `git diff --check` returned no issues.
+- Desktop and mobile browser checks found no console warnings/errors and no horizontal overflow.
+- The loading state was captured separately and uses the same city artwork surface as the loaded Hero, preserving skeleton parity.
+
+**Findings**
+
+- No P0, P1, or P2 visual issues found.
+- P3 (intentional): the reference mockup shows only the upper Hero crop; the live site continues into the existing Safari showcase below it.
+
+final result: passed
+
+## Hero artwork lower-edge fade
+
+**Comparison target**
+
+- Source visual truth: `/Users/ployiiv/Desktop/Screenshot 2569-12-10 at 20.35.56.png` (`2940 × 558` px), showing a visible horizontal cut between the Smart Buildings floor artwork and the pale-blue Hero surface above the Safari frame.
+- Implementation: `http://127.0.0.1:5173/`; browser-rendered focused Hero seam capture at `1440 × 540` CSS px and mobile focused capture at `423 × 565` CSS px. Captures were emitted through the browser's tool-managed screenshot stream, which has no filesystem path.
+- State: loaded Hero with its normal motion variant. The focused desktop capture is intentionally cropped around the trust points and top of the Safari frame to assess the reported seam.
+
+**Comparison history**
+
+- [P2] The initial implementation ended the raster artwork before its mask fade completed, so a horizontal edge was still visible above the Safari frame, especially at narrow widths.
+- Fix: split the artwork into normal and blurred background layers. Their masks now terminate at the actual source-image height: `50vw` on desktop and `28rem` on mobile.
+- Post-fix evidence: the desktop and mobile captures show the floor grid softening into the Hero surface with no visible hard edge; no horizontal overflow or console warnings/errors were present.
+
+**Focused checks**
+
+- Fonts and typography: Hero copy and trust points retain their existing contrast and weight because the blend occurs below them.
+- Spacing and layout rhythm: no layout dimensions, Safari frame spacing, or CTA placement changed.
+- Colors and visual tokens: the blurred layer dissolves into the existing `#eef7ff` section surface instead of introducing a new visible colour band.
+- Image quality and asset fidelity: the supplied building artwork stays sharp above the fade; only its lower floor area is blurred before it becomes transparent.
+- Copy and content: no content changed.
+
+**Findings**
+
+- No remaining P0, P1, or P2 issues found.
+- P3 (intentional): the artwork becomes nearly imperceptible behind the Safari frame so product content remains the visual focus.
+
+final result: passed
