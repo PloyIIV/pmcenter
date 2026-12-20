@@ -52,15 +52,23 @@ export function HeroSkeleton() {
           <SkeletonBlock className="h-4 w-44" />
         </div>
       </div>
-        <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-50/80">
+        <div className="mx-auto mt-14 max-w-[1002px] overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-50/80">
         <div className="flex items-center gap-3 border-b border-slate-200 bg-slate-100 p-4">
           <SkeletonBlock className="h-3 w-12 rounded-full" />
           <SkeletonBlock className="h-8 flex-1 rounded-lg bg-slate-200" />
         </div>
-        <div className="m-4 grid grid-cols-1 gap-5 md:m-6 md:grid-cols-3">
-          <SkeletonBlock className="h-48 rounded-2xl" />
-          <SkeletonBlock className="h-48 rounded-2xl" />
-          <SkeletonBlock className="h-48 rounded-2xl" />
+        <div className="p-4 md:aspect-[1000/444] md:px-[1.2%] md:py-[1.8%]">
+          <div className="mb-4 flex justify-between md:h-[7%] md:mb-[1.8%]">
+            <SkeletonBlock className="h-6 w-1/3" />
+            <SkeletonBlock className="h-6 w-1/4 rounded-full" />
+          </div>
+          <SkeletonBlock className="h-36 rounded-2xl md:h-[24%]" />
+          <div className="h-14 md:h-[12%]" />
+          <div className="grid grid-cols-1 gap-4 md:h-[52%] md:grid-cols-[18%_3.8%_27.25%_1.65%_1fr] md:gap-0">
+            <SkeletonBlock className="h-48 rounded-2xl md:h-full" />
+            <SkeletonBlock className="h-48 rounded-2xl md:col-start-3 md:h-full" />
+            <SkeletonBlock className="h-48 rounded-2xl md:col-start-5 md:h-full" />
+          </div>
         </div>
         </div>
       </div>

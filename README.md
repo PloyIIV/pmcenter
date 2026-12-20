@@ -87,3 +87,9 @@ src/
   index.css                # Tailwind v4 @theme tokens และ custom utilities
   main.tsx                 # จุดเริ่มต้นของแอป
 ```
+
+## Language URLs
+
+- `/` redirects to `/th`; the two locale URLs share a single React app and have independent HTML entries.
+- `/en` is a preview with an English navbar and Hero; remaining sections are marked as Thai. Keep the English entry out of search indexes until full translation. Add canonical and reciprocal hreflang tags for the final public domain at that point.
+- To check the production build locally, run `npm run build` and `npm run preview`, then open `/th` and `/en` directly.

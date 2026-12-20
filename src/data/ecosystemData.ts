@@ -94,6 +94,9 @@ export const NAV_LINKS = [
 ];
 
 export const HERO_DATA = {
+  guardAudience: 'สำหรับทีมหน้างาน',
+  guardTools: 'เครื่องมือประจำวันของ รปภ. สายตรวจ และแม่บ้าน',
+  parcels: 'พัสดุ & นอกเวลา',
   eyebrow: 'WebApp & MobileApp เพื่อโครงการที่อยู่อาศัยยุคดิจิทัล',
   headlinePrefix: 'เชื่อมทุกการดูแลโครงการและลูกบ้านให้เป็นเรื่องง่าย ด้วย',
   platformsHighlight: ['PMCENTER', 'JNITI', 'JEAB'],

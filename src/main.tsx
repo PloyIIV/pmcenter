@@ -5,6 +5,6 @@ import './index.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <App locale={document.documentElement.lang === 'en' ? 'en' : 'th'} />
   </StrictMode>
 );
