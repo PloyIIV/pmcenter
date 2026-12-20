@@ -1,6 +1,6 @@
 import './animated-beam-05.css';
 
-// Coordinates are relative to the 976px inner grid in the 1000px artwork.
+// Coordinates are relative to the 976px inner grid in the 1000px diagram.
 // Inner card edges are at 479 and 495. Keep both endpoints 105 units inset.
 const branches = [
   'M488 0 V8 Q488 25 471 25 H391 Q374 25 374 42 V50',
@@ -31,28 +31,6 @@ function BranchRails({ reducedMotion }: { reducedMotion: boolean }) {
   );
 }
 
-export function BracketFlowOverlay({ reducedMotion }: { reducedMotion: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 1000 444"
-      className="pointer-events-none absolute inset-0 size-full"
-      fill="none"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      {/* Replace the original rails and restore the border under the old JNITI anchor. */}
-      <rect x="376" y="166" width="382" height="43" fill="#f8fafb" />
-      <rect x="742" y="207" width="12" height="9" fill="white" />
-      <rect x="742" y="207" width="12" height="4" fill="#f8fafb" />
-      <path d="M742 212 H754" stroke="#e1f0f9" strokeWidth="2" />
-      <g transform="translate(12 162)">
-        <BranchRails reducedMotion={reducedMotion} />
-      </g>
-      <g transform="translate(188 313)"><GuardSignal /></g>
-    </svg>
-  );
-}
-
 export default function AnimatedBeamFanOut({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <svg
@@ -60,7 +38,7 @@ export default function AnimatedBeamFanOut({ reducedMotion }: { reducedMotion: b
       preserveAspectRatio="none"
       fill="none"
       strokeLinecap="round"
-      className="hidden h-[50px] w-full overflow-visible md:block"
+      className="relative z-10 hidden h-[var(--branch-height,50px)] w-full overflow-visible md:block"
       aria-hidden="true"
     >
       <BranchRails reducedMotion={reducedMotion} />
