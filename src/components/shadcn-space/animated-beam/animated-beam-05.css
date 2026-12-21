@@ -1,16 +1,25 @@
 .beam-flow {
   stroke-dasharray: 12 125;
-  animation: beam-transfer 0s cubic-bezier(0.35, 0, 0.65, 1) 0.2s infinite backwards;
+  animation: beam-transfer 0s cubic-bezier(0.35, 0, 0.65, 1) infinite backwards;
 }
 
 .beam-guard {
   stroke-dasharray: 20 130;
   animation-name: guard-transfer;
-  animation-delay: 2.24s;
+}
+
+.beam-pulse {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .beam-flow {
+  .beam-flow,
+  .beam-pulse {
     animation: none;
     display: none;
   }
