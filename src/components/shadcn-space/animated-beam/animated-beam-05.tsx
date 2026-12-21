@@ -8,7 +8,15 @@ const JGUARD_PAUSE = 0.5;
 const PMCENTER_SPEED = 1;
 const JGUARD_SPEED = 1;
 
-const guardConnectorColor = '#fdba74';
+// BASE = line, BEAM = moving light, DOT = endpoints.
+const PMCENTER_BASE_COLOR = '#aec6e6';
+const PMCENTER_BEAM_COLOR = '#38649f';
+const PMCENTER_DOT_COLOR = '#38649f';
+
+const JGUARD_BASE_COLOR = '#ffd180';
+const JGUARD_BEAM_COLOR = '#d68f11';
+const JGUARD_DOT_COLOR = '#d68f11';
+
 const mainTravel = 2.04 / (PMCENTER_SPEED > 0 ? PMCENTER_SPEED : 1);
 const guardTravel = 0.88 / (JGUARD_SPEED > 0 ? JGUARD_SPEED : 1);
 const mainCycle = mainTravel + PMCENTER_PAUSE;
@@ -23,24 +31,24 @@ const branches = [
 
 function BranchSignals() {
   return branches.map((d) => (
-    <path key={d} d={d} className="beam-flow" stroke="#38649f" strokeWidth="3" pathLength="100" />
+    <path key={d} d={d} className="beam-flow" stroke={PMCENTER_BEAM_COLOR} strokeWidth="3" pathLength="100" />
   ));
 }
 
 function GuardSignal() {
-  return <path d="M37 6 H0" className="beam-flow beam-guard" pathLength="100" stroke="#d68f11" strokeWidth="3" />;
+  return <path d="M37 6 H0" className="beam-flow beam-guard" pathLength="100" stroke={JGUARD_BEAM_COLOR} strokeWidth="3" />;
 }
 
 function BranchRails({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <>
       {branches.map((d) => (
-        <path key={d} d={d} stroke="#aec6e6" strokeWidth="1.75" />
+        <path key={d} d={d} stroke={PMCENTER_BASE_COLOR} strokeWidth="1.75" />
       ))}
       {!reducedMotion && <BranchSignals />}
-      <circle cx="488" cy="0" r="3" fill="#38649f" />
-      <circle cx="374" cy="50" r="3" fill="#38649f" />
-      <circle cx="600" cy="50" r="3" fill="#38649f" />
+      <circle cx="488" cy="0" r="3" fill={PMCENTER_DOT_COLOR} />
+      <circle cx="374" cy="50" r="3" fill={PMCENTER_DOT_COLOR} />
+      <circle cx="600" cy="50" r="3" fill={PMCENTER_DOT_COLOR} />
     </>
   );
 }
@@ -76,7 +84,7 @@ export function JGuardToJeabLink() {
       strokeLinecap="round"
       aria-hidden="true"
     >
-      <path d="M37 6 H0" stroke={guardConnectorColor} strokeWidth="1.75" />
+      <path d="M37 6 H0" stroke={JGUARD_BASE_COLOR} strokeWidth="1.75" />
       <style>{`
         @keyframes guard-transfer {
           0%, ${50 + guardArrival}%, 100% { stroke-dashoffset: 21; }
@@ -85,8 +93,8 @@ export function JGuardToJeabLink() {
         .beam-flow.beam-guard { animation-duration: ${guardCycle}s; }
       `}</style>
       <GuardSignal />
-      <circle cy="6" r="3" fill="#d68f11" />
-      <circle cx="37" cy="6" r="3" fill="#d68f11" />
+      <circle cy="6" r="3" fill={JGUARD_DOT_COLOR} />
+      <circle cx="37" cy="6" r="3" fill={JGUARD_DOT_COLOR} />
     </svg>
   );
 }
