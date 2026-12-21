@@ -1,7 +1,9 @@
-import { NAV_LINKS } from '../data/ecosystemData';
+import type { Locale } from '../i18n/locale';
+import { getNavLinks } from '../i18n/navigation';
 import { EcosystemLogoCluster } from './BrandLogos';
 
-export function FooterSection() {
+export function FooterSection({ locale }: { locale: Locale }) {
+  const english = locale === 'en';
   return (
     <footer className="border-t border-slate-800 bg-slate-950 py-14 text-slate-300">
       <div className="mx-auto flex max-w-5xl flex-col items-center px-4 text-center sm:px-6">
@@ -16,12 +18,12 @@ export function FooterSection() {
         </a>
 
         <p className="mt-2 max-w-md text-xs leading-relaxed text-slate-400 sm:text-sm">
-          แพลตฟอร์มเชื่อมต่อการบริหารจัดการนิติบุคคลและผู้อยู่อาศัยครบวงจร
+          {english ? "One ecosystem for property management teams and residents." : "แพลตฟอร์มเชื่อมต่อการบริหารจัดการนิติบุคคลและผู้อยู่อาศัยครบวงจร"}
         </p>
 
-        <nav aria-label="ลิงก์ส่วนท้าย" className="mt-7">
+        <nav aria-label={english ? "Footer navigation" : "ลิงก์ส่วนท้าย"} className="mt-7">
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-            {NAV_LINKS.map((link) => (
+            {getNavLinks(locale).map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
@@ -35,7 +37,7 @@ export function FooterSection() {
         </nav>
 
         <div className="mt-9 w-full border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex sm:items-center sm:justify-between">
-          <p>พัฒนาเพื่อการสื่อสารและความปลอดภัยภายในโครงการที่อยู่อาศัย (Your Solution Ecosystem)</p>
+          <p>{english ? "Built for communication and security across residential properties (Your Solution Ecosystem)." : "พัฒนาเพื่อการสื่อสารและความปลอดภัยภายในโครงการที่อยู่อาศัย (Your Solution Ecosystem)"}</p>
           <p className="mt-2 sm:mt-0">WebApp: PMCENTER | MobileApp: JNITI &amp; JEAB</p>
         </div>
       </div>

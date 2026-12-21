@@ -91,5 +91,7 @@ src/
 ## Language URLs
 
 - `/` redirects to `/th`; the two locale URLs share a single React app and have independent HTML entries.
-- `/en` is a preview with an English navbar and Hero; remaining sections are marked as Thai. Keep the English entry out of search indexes until full translation. Add canonical and reciprocal hreflang tags for the final public domain at that point.
+- `/en` uses English copy for all page sections, carousel details, and the demo form. Existing product screenshots are unchanged and may show Thai. The demo form is a local preview with no submission service.
+- Shared records, links and assets live in `src/data/ecosystemData.ts`. English data-driven copy is overlaid by stable IDs in `src/i18n/ecosystem-content.ts`.
+- Keep the English preview out of search indexes until publication review. When the public domain is confirmed, add canonical and reciprocal hreflang links before indexing.
 - To check the production build locally, run `npm run build` and `npm run preview`, then open `/th` and `/en` directly.

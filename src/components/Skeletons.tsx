@@ -1,13 +1,14 @@
+import type { Locale } from '../i18n/locale';
 function SkeletonBlock({ className }: { className: string }) {
   return <div className={`animate-pulse rounded-lg bg-slate-200/80 ${className}`} />;
 }
 
-export function NavbarSkeleton() {
+export function NavbarSkeleton({ locale }: { locale: Locale }) {
   return (
     <div
       role="status"
       aria-busy="true"
-      aria-label="กำลังโหลดแถบนำทาง"
+      aria-label={locale === 'en' ? "Loading navigation" : "กำลังโหลดแถบนำทาง"}
       className="fixed inset-x-0 top-4 z-50 mx-auto max-w-4xl px-4"
     >
       <div className="flex items-center justify-between rounded-full border border-slate-200/80 bg-white/90 px-4 py-2.5 shadow-sm backdrop-blur-md">
@@ -26,12 +27,12 @@ export function NavbarSkeleton() {
   );
 }
 
-export function HeroSkeleton() {
+export function HeroSkeleton({ locale }: { locale: Locale }) {
   return (
     <section
       role="status"
       aria-busy="true"
-      aria-label="กำลังโหลดส่วนแนะนำหลัก"
+      aria-label={locale === 'en' ? "Loading the introduction" : "กำลังโหลดส่วนแนะนำหลัก"}
       className="hero-surface relative overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-24"
     >
       <div aria-hidden="true" className="hero-artwork-blur pointer-events-none absolute inset-0" />
@@ -76,12 +77,12 @@ export function HeroSkeleton() {
   );
 }
 
-export function FeatureCarouselSkeleton() {
+export function FeatureCarouselSkeleton({ locale }: { locale: Locale }) {
   return (
     <section
       role="status"
       aria-busy="true"
-      aria-label="กำลังโหลดข้อมูล 3 แพลตฟอร์มหลัก"
+      aria-label={locale === 'en' ? "Loading platforms" : "กำลังโหลดข้อมูล 3 แพลตฟอร์มหลัก"}
       className="bg-white py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -110,12 +111,12 @@ export function FeatureCarouselSkeleton() {
   );
 }
 
-export function WorkflowSkeleton() {
+export function WorkflowSkeleton({ locale }: { locale: Locale }) {
   return (
     <section
       role="status"
       aria-busy="true"
-      aria-label="กำลังโหลดขั้นตอนการทำงานเชื่อมโยง"
+      aria-label={locale === 'en' ? "Loading workflows" : "กำลังโหลดขั้นตอนการทำงานเชื่อมโยง"}
       className="border-y border-slate-200/80 bg-slate-50 py-12 sm:py-16"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -161,12 +162,12 @@ export function WorkflowSkeleton() {
   );
 }
 
-export function FaqSkeleton() {
+export function FaqSkeleton({ locale }: { locale: Locale }) {
   return (
     <section
       role="status"
       aria-busy="true"
-      aria-label="กำลังโหลดคำถามที่พบบ่อย"
+      aria-label={locale === 'en' ? "Loading frequently asked questions" : "กำลังโหลดคำถามที่พบบ่อย"}
       className="border-y border-slate-200/70 bg-slate-50/80 py-20"
     >
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
@@ -190,12 +191,12 @@ export function FaqSkeleton() {
   );
 }
 
-export function CtaMasonrySkeleton() {
+export function CtaMasonrySkeleton({ locale }: { locale: Locale }) {
   return (
     <section
       role="status"
       aria-busy="true"
-      aria-label="กำลังโหลดส่วนเริ่มต้นใช้งาน"
+      aria-label={locale === 'en' ? "Loading download and contact options" : "กำลังโหลดส่วนเริ่มต้นใช้งาน"}
       className="relative overflow-hidden bg-white py-20 sm:py-24"
     >
       <div
@@ -227,9 +228,9 @@ export function CtaMasonrySkeleton() {
   );
 }
 
-export function EcosystemBenefitsSkeleton() {
+export function EcosystemBenefitsSkeleton({ locale }: { locale: Locale }) {
   return (
-    <section role="status" aria-busy="true" aria-label="กำลังโหลดจุดเด่นของระบบ" className="border-t border-slate-100 bg-white py-7 sm:py-10">
+    <section role="status" aria-busy="true" aria-label={locale === 'en' ? "Loading ecosystem benefits" : "กำลังโหลดจุดเด่นของระบบ"} className="border-t border-slate-100 bg-white py-7 sm:py-10">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <SkeletonBlock className="mx-auto h-8 w-3/4 max-w-lg" />
@@ -257,12 +258,12 @@ export function EcosystemBenefitsSkeleton() {
   );
 }
 
-export function FooterSkeleton() {
+export function FooterSkeleton({ locale }: { locale: Locale }) {
   return (
     <footer
       role="status"
       aria-busy="true"
-      aria-label="กำลังโหลดส่วนท้ายเว็บไซต์"
+      aria-label={locale === 'en' ? "Loading the footer" : "กำลังโหลดส่วนท้ายเว็บไซต์"}
       className="border-t border-slate-200 bg-slate-950 py-14"
     >
       <div className="mx-auto flex max-w-5xl flex-col items-center px-4 text-center">

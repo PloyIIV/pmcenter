@@ -1,11 +1,14 @@
+import { getEcosystemContent } from '../i18n/ecosystem-content';
+import type { Locale } from '../i18n/locale';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import { FAQ_ITEMS } from '../data/ecosystemData';
 import { cn } from '../lib/utils';
 
-export function FaqSection() {
-  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
+export function FaqSection({ locale }: { locale: Locale }) {
+  const english = locale === 'en';
+  const { faq: faqItems } = getEcosystemContent(locale);
+  const [openId, setOpenId] = useState<string | null>(faqItems[0].id);
 
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -22,15 +25,15 @@ export function FaqSection() {
             FAQ
           </span>
           <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            คำถามที่พบบ่อย
+            {english ? "Frequently asked questions" : "คำถามที่พบบ่อย"}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            ข้อมูลเบื้องต้นสำหรับคณะกรรมการนิติบุคคล ผู้บริหารโครงการ และผู้อยู่อาศัย
+            {english ? "Information for property committee members, property managers, and residents." : "ข้อมูลเบื้องต้นสำหรับคณะกรรมการนิติบุคคล ผู้บริหารโครงการ และผู้อยู่อาศัย"}
           </p>
         </div>
 
         <div className="mt-10 space-y-3">
-          {FAQ_ITEMS.map((item) => {
+          {faqItems.map((item) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
             const buttonId = `faq-button-${item.id}`;

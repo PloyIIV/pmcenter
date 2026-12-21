@@ -1,9 +1,9 @@
+import { getEcosystemContent } from '../i18n/ecosystem-content';
+import type { Locale } from '../i18n/locale';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2, X } from 'lucide-react';
 import {
-  PLATFORM_CARDS,
-  PLATFORM_CATEGORIES,
   type PlatformFeatureCard,
   type PlatformKey,
 } from '../data/ecosystemData';
@@ -12,10 +12,13 @@ import { PlatformLogo } from './BrandLogos';
 import { CardVisualMockup } from './CardVisualMockup';
 
 interface FeatureCarouselSectionProps {
+  locale: Locale;
   onOpenDemo: () => void;
 }
 
-export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionProps) {
+export function FeatureCarouselSection({ onOpenDemo, locale }: FeatureCarouselSectionProps) {
+  const english = locale === 'en';
+  const { cards: platformCards, categories: platformCategories } = getEcosystemContent(locale);
   const [activePlatform, setActivePlatform] = useState<PlatformKey>('PMCENTER');
   const [selectedCard, setSelectedCard] = useState<PlatformFeatureCard | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -24,8 +27,8 @@ export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionPro
   const carouselRef = useRef<HTMLDivElement>(null);
   const closeModalBtnRef = useRef<HTMLButtonElement>(null);
 
-  const currentMeta = PLATFORM_CATEGORIES.find((c) => c.key === activePlatform)!;
-  const currentCards = PLATFORM_CARDS[activePlatform];
+  const currentMeta = platformCategories.find((c) => c.key === activePlatform)!;
+  const currentCards = platformCards[activePlatform];
 
   const checkScrollability = () => {
     const el = carouselRef.current;
@@ -72,19 +75,19 @@ export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionPro
             OUR PLATFORMS
           </span>
           <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            ออกแบบเฉพาะสำหรับทุกบทบาทในโครงการ
+            {english ? "Tools for every role in your property" : "ออกแบบเฉพาะสำหรับทุกบทบาทในโครงการ"}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            เลือกหมวดหมู่แพลตฟอร์มด้านล่างเพื่อดูความสามารถและขั้นตอนการทำงานของแต่ละระบบในรูปแบบ Carousel
+            {english ? "Choose a platform to explore its features and see how they work." : "เลือกหมวดหมู่แพลตฟอร์มด้านล่างเพื่อดูความสามารถและขั้นตอนการทำงานของแต่ละระบบในรูปแบบ Carousel"}
           </p>
 
           {/* 3 Main Platform Category Tabs */}
           <div
             role="tablist"
-            aria-label="เลือกหมวดหมู่แพลตฟอร์ม"
+            aria-label={english ? "Choose a platform" : "เลือกหมวดหมู่แพลตฟอร์ม"}
             className="mt-8 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-slate-100/80 p-1.5 sm:rounded-full"
           >
-            {PLATFORM_CATEGORIES.map((category) => {
+            {platformCategories.map((category) => {
               const isSelected = activePlatform === category.key;
               return (
                 <button
@@ -158,7 +161,7 @@ export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionPro
                           className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                         />
                         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-slate-950/75 via-slate-950/30 to-transparent px-4 pt-10 pb-3.5 text-xs font-semibold text-white">
-                          <span>ดูรายละเอียดการทำงาน</span>
+                          <span>{english ? "View feature details" : "ดูรายละเอียดการทำงาน"}</span>
                           <ArrowRight
                             className="h-4 w-4 transition-transform group-hover:translate-x-1"
                             aria-hidden="true"
@@ -196,9 +199,9 @@ export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionPro
                         </div>
 
                         <div className="mt-6 space-y-3">
-                          <CardVisualMockup type={card.mockupType} />
+                          <CardVisualMockup type={card.mockupType} locale={locale} />
                           <div className="flex items-center justify-between text-xs font-semibold text-blue-700">
-                            <span>คลิกเพื่อดูขั้นตอนการทำงานเชื่อมโยง</span>
+                            <span>{english ? "See how it works" : "คลิกเพื่อดูขั้นตอนการทำงานเชื่อมโยง"}</span>
                             <ArrowRight
                               className="h-4 w-4 transition-transform group-hover:translate-x-1"
                               aria-hidden="true"
@@ -218,7 +221,7 @@ export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionPro
                 type="button"
                 onClick={() => scrollByAmount('left')}
                 disabled={!canScrollLeft}
-                aria-label="เลื่อนดูการ์ดก่อนหน้า"
+                aria-label={english ? "Previous card" : "เลื่อนดูการ์ดก่อนหน้า"}
                 className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-xs transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -227,7 +230,7 @@ export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionPro
                 type="button"
                 onClick={() => scrollByAmount('right')}
                 disabled={!canScrollRight}
-                aria-label="เลื่อนดูการ์ดถัดไป"
+                aria-label={english ? "Next card" : "เลื่อนดูการ์ดถัดไป"}
                 className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-xs transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ArrowRight className="h-4 w-4" />
@@ -262,7 +265,7 @@ export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionPro
                 ref={closeModalBtnRef}
                 type="button"
                 onClick={() => setSelectedCard(null)}
-                aria-label="ปิดหน้าต่างรายละเอียด"
+                aria-label={english ? "Close feature details" : "ปิดหน้าต่างรายละเอียด"}
                 className="absolute top-5 right-5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-slate-100 text-slate-700 transition hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-blue-600"
               >
                 <X className="h-4 w-4" />
@@ -294,7 +297,7 @@ export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionPro
 
               <div className="mt-6">
                 <h4 className="text-xs font-bold tracking-wider text-slate-500 uppercase">
-                  ขั้นตอนการทำงานเชื่อมโยงในสถานการณ์จริง
+                  {english ? "How it works in practice" : "ขั้นตอนการทำงานเชื่อมโยงในสถานการณ์จริง"}
                 </h4>
                 <div className="mt-3 space-y-3">
                   {selectedCard.details.workflowSteps.map((ws) => (
@@ -318,7 +321,7 @@ export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionPro
 
               <div className="mt-6">
                 <h4 className="text-xs font-bold tracking-wider text-slate-500 uppercase">
-                  ประโยชน์หลักต่อโครงการและลูกบ้าน
+                  {english ? "Benefits for properties and residents" : "ประโยชน์หลักต่อโครงการและลูกบ้าน"}
                 </h4>
                 <ul className="mt-2.5 space-y-2">
                   {selectedCard.details.keyBenefits.map((benefit) => (
@@ -336,7 +339,7 @@ export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionPro
                   onClick={() => setSelectedCard(null)}
                   className="cursor-pointer rounded-full border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
-                  ปิดหน้าต่าง
+                  {english ? "Close" : "ปิดหน้าต่าง"}
                 </button>
                 <button
                   type="button"
@@ -346,7 +349,7 @@ export function FeatureCarouselSection({ onOpenDemo }: FeatureCarouselSectionPro
                   }}
                   className="cursor-pointer rounded-full bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
                 >
-                  ขอชมการสาธิตระบบ (Demo)
+                  {english ? "Request a demo" : "ขอชมการสาธิตระบบ (Demo)"}
                 </button>
               </div>
             </motion.div>

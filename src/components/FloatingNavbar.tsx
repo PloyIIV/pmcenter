@@ -3,7 +3,7 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { NAV_LINKS } from '../data/ecosystemData';
+import { getNavLinks } from '../i18n/navigation';
 import { PlatformLogo } from './BrandLogos';
 import { cn } from '../lib/utils';
 
@@ -11,11 +11,6 @@ interface FloatingNavbarProps {
   locale: Locale;
   onOpenDemo: () => void;
 }
-
-const EN_NAV: Record<string, string> = {
-  '#hero': 'Home', '#features': 'Platforms', '#workflow': 'Workflows',
-  '#faq': 'FAQ', '#cta': 'Download & Demo',
-};
 
 export function FloatingNavbar({ locale, onOpenDemo }: FloatingNavbarProps) {
   const english = locale === 'en';
@@ -59,13 +54,13 @@ export function FloatingNavbar({ locale, onOpenDemo }: FloatingNavbarProps) {
           </a>
 
           <ul className="hidden items-center gap-3 md:flex lg:gap-6">
-            {NAV_LINKS.map((item) => (
+            {getNavLinks(locale).map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
                 >
-                  {english ? (EN_NAV[item.href] ?? item.name) : item.name}
+                  {item.name}
                 </a>
               </li>
             ))}
@@ -105,14 +100,14 @@ export function FloatingNavbar({ locale, onOpenDemo }: FloatingNavbarProps) {
               className="mt-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl md:hidden"
             >
               <ul className="space-y-1">
-                {NAV_LINKS.map((item) => (
+                {getNavLinks(locale).map((item) => (
                   <li key={item.href}>
                     <a
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       className="block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-blue-700"
                     >
-                      {english ? (EN_NAV[item.href] ?? item.name) : item.name}
+                      {item.name}
                     </a>
                   </li>
                 ))}

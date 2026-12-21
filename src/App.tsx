@@ -49,40 +49,35 @@ export function App({ locale }: { locale: Locale }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-white text-slate-900">
-        {isLoading ? <NavbarSkeleton /> : <FloatingNavbar locale={locale} onOpenDemo={() => setDemoModalOpen(true)} />}
+        {isLoading ? <NavbarSkeleton locale={locale} /> : <FloatingNavbar locale={locale} onOpenDemo={() => setDemoModalOpen(true)} />}
 
         <main>
-          {isLoading ? <HeroSkeleton /> : <HeroSection locale={locale} />}
+          {isLoading ? <HeroSkeleton locale={locale} /> : <HeroSection locale={locale} />}
 
-          {english && !isLoading && (
-            <p className="mx-auto max-w-6xl px-4 pt-6 text-sm text-slate-600 sm:px-6 lg:px-8">
-              English preview: the sections below are currently available in Thai.
-            </p>
-          )}
-          <div lang="th">
+          <div>
             {isLoading ? (
-              <FeatureCarouselSkeleton />
+              <FeatureCarouselSkeleton locale={locale} />
             ) : (
-              <FeatureCarouselSection onOpenDemo={() => setDemoModalOpen(true)} />
+              <FeatureCarouselSection locale={locale} onOpenDemo={() => setDemoModalOpen(true)} />
             )}
 
-            {isLoading ? <WorkflowSkeleton /> : <WorkflowSection />}
+            {isLoading ? <WorkflowSkeleton locale={locale} /> : <WorkflowSection locale={locale} />}
 
-            {isLoading ? <EcosystemBenefitsSkeleton /> : <EcosystemBenefitsSection />}
+            {isLoading ? <EcosystemBenefitsSkeleton locale={locale} /> : <EcosystemBenefitsSection locale={locale} />}
 
-            {isLoading ? <FaqSkeleton /> : <FaqSection />}
+            {isLoading ? <FaqSkeleton locale={locale} /> : <FaqSection locale={locale} />}
 
             {isLoading ? (
-              <CtaMasonrySkeleton />
+              <CtaMasonrySkeleton locale={locale} />
             ) : (
-              <CtaMasonrySection onOpenDemo={() => setDemoModalOpen(true)} />
+              <CtaMasonrySection locale={locale} onOpenDemo={() => setDemoModalOpen(true)} />
             )}
           </div>
         </main>
 
-        <div lang="th">
-          {isLoading ? <FooterSkeleton /> : <FooterSection />}
-          <DemoRequestModal isOpen={demoModalOpen} onClose={() => setDemoModalOpen(false)} />
+        <div>
+          {isLoading ? <FooterSkeleton locale={locale} /> : <FooterSection locale={locale} />}
+          <DemoRequestModal locale={locale} isOpen={demoModalOpen} onClose={() => setDemoModalOpen(false)} />
         </div>
 
         {/* Subtle utility control to replay section skeleton loading state */}

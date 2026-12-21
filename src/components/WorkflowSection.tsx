@@ -1,8 +1,8 @@
+import { getEcosystemContent } from '../i18n/ecosystem-content';
+import type { Locale } from '../i18n/locale';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowDown } from 'lucide-react';
 import {
-  WORKFLOW_SCENARIOS,
-  WORKFLOW_SECTION_COPY,
   type WorkflowScenario,
 } from '../data/ecosystemData';
 import { cn } from '../lib/utils';
@@ -21,20 +21,22 @@ const APP_LABEL_CLASSES = {
   JEAB: 'text-amber-700',
 } as const;
 
-export function WorkflowSection() {
-  const [activeScenarioId, setActiveScenarioId] = useState(WORKFLOW_SCENARIOS[0].id);
+export function WorkflowSection({ locale }: { locale: Locale }) {
+  const english = locale === 'en';
+  const { workflows: scenarios, workflowCopy: sectionCopy } = getEcosystemContent(locale);
+  const [activeScenarioId, setActiveScenarioId] = useState(scenarios[0].id);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const activeScenario = WORKFLOW_SCENARIOS.find((scenario) => scenario.id === activeScenarioId) ?? WORKFLOW_SCENARIOS[0];
+  const activeScenario = scenarios.find((scenario) => scenario.id === activeScenarioId) ?? scenarios[0];
 
   const selectScenario = (index: number, focusTab = false) => {
-    setActiveScenarioId(WORKFLOW_SCENARIOS[index].id);
+    setActiveScenarioId(scenarios[index].id);
     if (focusTab) {
       requestAnimationFrame(() => tabRefs.current[index]?.focus());
     }
   };
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
-    const lastIndex = WORKFLOW_SCENARIOS.length - 1;
+    const lastIndex = scenarios.length - 1;
     const nextIndex =
       event.key === 'ArrowDown' || event.key === 'ArrowRight'
         ? currentIndex === lastIndex
@@ -61,16 +63,16 @@ export function WorkflowSection() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <header className="mx-auto max-w-2xl text-center">
           <h2 id="workflow-heading" className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-            {WORKFLOW_SECTION_COPY.title}
+            {sectionCopy.title}
           </h2>
           <p className="mx-auto mt-2.5 max-w-2xl text-xs leading-relaxed text-slate-500 sm:text-sm">
-            {WORKFLOW_SECTION_COPY.description}
+            {sectionCopy.description}
           </p>
         </header>
 
         <div className="mt-8 grid gap-4 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
-          <div role="tablist" aria-label="เลือกสถานการณ์การใช้งาน" aria-orientation="vertical" className="space-y-3">
-            {WORKFLOW_SCENARIOS.map((scenario, index) => {
+          <div role="tablist" aria-label={english ? "Choose a workflow scenario" : "เลือกสถานการณ์การใช้งาน"} aria-orientation="vertical" className="space-y-3">
+            {scenarios.map((scenario, index) => {
               const isActive = scenario.id === activeScenarioId;
 
               return (

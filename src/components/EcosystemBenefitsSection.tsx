@@ -1,29 +1,32 @@
-import { ECOSYSTEM_BENEFITS_COPY, MASONRY_ITEMS } from '../data/ecosystemData';
+import { getEcosystemContent } from '../i18n/ecosystem-content';
+import type { Locale } from '../i18n/locale';
 import { EcosystemBenefitIcon } from './EcosystemBenefitIcon';
 
-export function EcosystemBenefitsSection() {
+export function EcosystemBenefitsSection({ locale }: { locale: Locale }) {
+  const english = locale === 'en';
+  const { benefitsCopy: sectionCopy, benefits: benefitItems } = getEcosystemContent(locale);
   return (
     <section aria-labelledby="ecosystem-benefits-heading" className="border-t border-slate-100 bg-white py-7 sm:py-10">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <header className="mx-auto max-w-3xl text-center">
           <h2 id="ecosystem-benefits-heading" className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-            {ECOSYSTEM_BENEFITS_COPY.title}
+            {sectionCopy.title}
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">{ECOSYSTEM_BENEFITS_COPY.description}</p>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">{sectionCopy.description}</p>
         </header>
 
         <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(17rem,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
           <figure className="flex min-h-80 items-center justify-center sm:min-h-[27rem] lg:min-h-[35rem]">
             <img
               src="/images/benefits/jeab-mobile-phone-cutout.png"
-              alt="ตัวอย่างหน้าจอ JEAB MobileApp"
+              alt={english ? "JEAB mobile app preview" : "ตัวอย่างหน้าจอ JEAB MobileApp"}
               className="h-80 w-auto object-contain sm:h-[27rem] lg:h-[33rem]"
               loading="lazy"
             />
           </figure>
 
           <ul role="list">
-            {MASONRY_ITEMS.map((item) => {
+            {benefitItems.map((item) => {
               return (
                 <li key={item.id}>
                   <article className="flex items-center gap-3 py-3 transition-colors first:pt-0 last:pb-0 sm:gap-4 sm:py-3.5">
