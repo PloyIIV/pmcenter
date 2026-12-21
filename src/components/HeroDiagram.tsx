@@ -113,7 +113,7 @@ export function HeroDiagram({ locale }: { locale: Locale }) {
               <p
                 className={cn(
                   'mt-0.5 text-xs text-slate-600 sm:text-sm',
-                  thai && 'md:mt-[min(0.3cqw,3px)] md:tracking-[0.02em] md:text-[min(1.4cqw,14px)] md:leading-[min(2.1cqw,21px)] md:text-[#425b79]',
+                  thai && 'md:mt-[min(0.3cqw,3px)] md:text-[min(1.4cqw,14px)] md:leading-[min(2.1cqw,21px)] md:text-[#425b79]',
                 )}
               >
                 {copy.hub}
@@ -161,10 +161,7 @@ export function HeroDiagram({ locale }: { locale: Locale }) {
                   'rounded-2xl border bg-white p-4 shadow-xs',
                   card,
                   thai &&
-                    'md:flex md:min-h-[min(21.4cqw,214px)] md:flex-col md:rounded-[min(1.6cqw,16px)] md:px-[min(1.6cqw,16px)] md:pt-[min(1.9cqw,19px)] md:pb-[min(1.6cqw,16px)]',
-                  thai && guard && 'md:px-[min(1.4cqw,14px)]',
-                  !thai && guard && 'md:max-lg:px-3',
-                  thai && name === 'JNITI' && 'md:px-[min(2.1cqw,21px)]',
+                    'md:flex md:min-h-[min(21.4cqw,214px)] md:flex-col md:rounded-[min(1.6cqw,16px)] md:px-[min(2.1cqw,21px)] md:pt-[min(1.9cqw,19px)] md:pb-[min(1.6cqw,16px)]',
                 )}
               >
                 <div
@@ -173,8 +170,6 @@ export function HeroDiagram({ locale }: { locale: Locale }) {
                     !thai && 'md:flex md:flex-wrap md:items-start',
                     !thai && (guard ? 'md:gap-2' : 'lg:flex-nowrap'),
                     thai && 'md:grid-cols-[min(4.8cqw,48px)_minmax(0,1fr)] md:gap-[min(1.2cqw,12px)]',
-                    thai && name === 'JEAB' && 'md:gap-[min(1cqw,10px)]',
-                    thai && guard && 'md:grid-cols-[min(4.4cqw,44px)_minmax(0,1fr)] md:gap-x-[min(0.7cqw,7px)] md:gap-y-[min(1.1cqw,11px)]',
                   )}
                 >
                   {guard ? (
@@ -183,7 +178,7 @@ export function HeroDiagram({ locale }: { locale: Locale }) {
                       alt=""
                       width={48}
                       height={48}
-                      className={cn('size-12 shrink-0', thai && 'md:size-[min(4.4cqw,44px)]')}
+                      className={cn('size-12 shrink-0', thai && 'md:size-[min(4.8cqw,48px)]')}
                     />
                   ) : (
                     <PlatformLogo
@@ -192,12 +187,11 @@ export function HeroDiagram({ locale }: { locale: Locale }) {
                       className={thai ? 'md:size-[min(4.8cqw,48px)] md:rounded-[min(1.5cqw,15px)]' : undefined}
                     />
                   )}
-                  <div className={cn('min-w-0', !guard && 'flex-auto', thai && guard && 'md:contents')}>
+                  <div className={cn('min-w-0', !guard && 'flex-auto')}>
                     <h3
                       className={cn(
                         'text-base font-bold text-slate-900',
                         thai && 'md:text-[min(1.6cqw,16px)] md:leading-[min(2.4cqw,24px)] md:text-[#172f50]',
-                        thai && guard && 'md:self-start md:pt-[min(0.2cqw,2px)]',
                       )}
                     >
                       {name}
@@ -206,8 +200,7 @@ export function HeroDiagram({ locale }: { locale: Locale }) {
                       className={cn(
                         'mt-0.5 text-xs font-semibold',
                         subtitle,
-                        thai && 'md:mt-[min(0.2cqw,2px)] md:tracking-[0.05em] md:text-[min(1.2cqw,12px)] md:leading-[min(1.8cqw,18px)]',
-                        thai && guard && 'md:col-span-2 md:mt-0 md:pl-[min(0.1cqw,1px)]',
+                        thai && 'md:mt-[min(0.2cqw,2px)] md:text-[min(1.2cqw,12px)] md:leading-[min(1.8cqw,18px)]',
                       )}
                     >
                       {audience}
@@ -218,9 +211,8 @@ export function HeroDiagram({ locale }: { locale: Locale }) {
                   className={cn(
                     'mt-3 wrap-anywhere text-xs leading-relaxed text-slate-600 sm:text-sm',
                     thai &&
-                      'md:mt-[min(1.2cqw,12px)] md:whitespace-pre-line md:tracking-[0.02em] md:text-[min(1.3cqw,13px)] md:leading-[min(2.2cqw,22px)] md:text-[#425b79]',
-                    thai && guard && 'md:mt-[min(0.7cqw,7px)] md:leading-[min(2.1cqw,21px)]',
-                    thai && name === 'JNITI' && 'md:max-w-[min(40cqw,400px)] md:text-[min(1.4cqw,14px)] md:leading-[min(2.3cqw,23px)]',
+                      'md:mt-[min(1.2cqw,12px)] md:whitespace-pre-line md:text-[min(1.4cqw,14px)] md:leading-[min(2.3cqw,23px)] md:text-[#425b79]',
+                    thai && name === 'JNITI' && 'md:max-w-[min(40cqw,400px)]',
                   )}
                 >
                   {description}

@@ -1,22 +1,12 @@
-/* One 4s cycle. Leave the dash fully outside each path at the loop boundary. */
 .beam-flow {
   stroke-dasharray: 12 125;
-  animation: beam-transfer 4s cubic-bezier(0.35, 0, 0.65, 1) infinite;
+  animation: beam-transfer 0s cubic-bezier(0.35, 0, 0.65, 1) 0.2s infinite backwards;
 }
 
 .beam-guard {
   stroke-dasharray: 20 130;
   animation-name: guard-transfer;
-}
-
-@keyframes beam-transfer {
-  0%, 5% { stroke-dashoffset: 13; }
-  56%, 100% { stroke-dashoffset: -101; }
-}
-
-@keyframes guard-transfer {
-  0%, 56% { stroke-dashoffset: 21; }
-  85%, 100% { stroke-dashoffset: -101; }
+  animation-delay: 2.24s;
 }
 
 @media (prefers-reduced-motion: reduce) {

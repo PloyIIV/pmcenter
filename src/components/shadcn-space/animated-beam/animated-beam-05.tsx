@@ -1,5 +1,20 @@
 import './animated-beam-05.css';
 
+// Pause in seconds between PMCENTER pulses and at each JGUARD ↔ JEAB endpoint.
+const PMCENTER_PAUSE = 0.1;
+const JGUARD_PAUSE = 0.5;
+
+// Speed multipliers: 1 = original, 2 = twice as fast, 0.5 = half speed.
+const PMCENTER_SPEED = 1;
+const JGUARD_SPEED = 1;
+
+const guardConnectorColor = '#fdba74';
+const mainTravel = 2.04 / (PMCENTER_SPEED > 0 ? PMCENTER_SPEED : 1);
+const guardTravel = 0.88 / (JGUARD_SPEED > 0 ? JGUARD_SPEED : 1);
+const mainCycle = mainTravel + PMCENTER_PAUSE;
+const guardCycle = 2 * (guardTravel + JGUARD_PAUSE);
+const guardArrival = (guardTravel / guardCycle) * 100;
+
 // Keep the branches centered as the cards expand.
 const branches = [
   'M488 0 V8 Q488 25 471 25 H391 Q374 25 374 42 V50',
@@ -40,6 +55,13 @@ export default function AnimatedBeamFanOut({ reducedMotion }: { reducedMotion: b
       className="relative z-10 hidden h-[var(--branch-height,50px)] mx-auto w-full max-w-[976px] overflow-visible md:block"
       aria-hidden="true"
     >
+      <style>{`
+        @keyframes beam-transfer {
+          0% { stroke-dashoffset: 13; }
+          ${100 * mainTravel / mainCycle}%, 100% { stroke-dashoffset: -101; }
+        }
+        .beam-flow:not(.beam-guard) { animation-duration: ${mainCycle}s; }
+      `}</style>
       <BranchRails reducedMotion={reducedMotion} />
     </svg>
   );
@@ -54,7 +76,14 @@ export function JGuardToJeabLink() {
       strokeLinecap="round"
       aria-hidden="true"
     >
-      <path d="M37 6 H0" stroke="#e6ba68" strokeWidth="1.75" />
+      <path d="M37 6 H0" stroke={guardConnectorColor} strokeWidth="1.75" />
+      <style>{`
+        @keyframes guard-transfer {
+          0%, ${50 + guardArrival}%, 100% { stroke-dashoffset: 21; }
+          ${guardArrival}%, 50% { stroke-dashoffset: -101; }
+        }
+        .beam-flow.beam-guard { animation-duration: ${guardCycle}s; }
+      `}</style>
       <GuardSignal />
       <circle cy="6" r="3" fill="#d68f11" />
       <circle cx="37" cy="6" r="3" fill="#d68f11" />
