@@ -26,7 +26,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
     >
       <div aria-hidden="true" className="hero-artwork-blur pointer-events-none absolute inset-0" />
       <div aria-hidden="true" className="hero-artwork pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[76rem] px-4 sm:px-6 lg:px-8">
         {/* Centered Copy */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -77,7 +77,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.12, ease: 'easeOut' }}
-          className="mx-auto mt-14 max-w-[1002px]"
+          className="mt-14"
         >
           <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-2xl shadow-slate-900/10">
             {/* Safari-style browser chrome */}
@@ -96,7 +96,9 @@ export function HeroSection({ locale }: { locale: Locale }) {
               </div>
             </div>
 
-            <HeroDiagram locale={locale} />
+            <div className={english ? "bg-slate-50/60" : "bg-slate-50/60 md:bg-[#f8fafb]"}>
+              <HeroDiagram locale={locale} />
+            </div>
           </div>
         </motion.div>
       </div>

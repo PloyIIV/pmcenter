@@ -1,7 +1,6 @@
 import './animated-beam-05.css';
 
-// Coordinates are relative to the 976px inner grid in the 1000px diagram.
-// Inner card edges are at 479 and 495. Keep both endpoints 105 units inset.
+// Keep the branches centered as the cards expand.
 const branches = [
   'M488 0 V8 Q488 25 471 25 H391 Q374 25 374 42 V50',
   'M488 0 V8 Q488 25 505 25 H583 Q600 25 600 42 V50',
@@ -38,7 +37,7 @@ export default function AnimatedBeamFanOut({ reducedMotion }: { reducedMotion: b
       preserveAspectRatio="none"
       fill="none"
       strokeLinecap="round"
-      className="relative z-10 hidden h-[var(--branch-height,50px)] w-full overflow-visible md:block"
+      className="relative z-10 hidden h-[var(--branch-height,50px)] mx-auto w-full max-w-[976px] overflow-visible md:block"
       aria-hidden="true"
     >
       <BranchRails reducedMotion={reducedMotion} />
@@ -49,7 +48,7 @@ export default function AnimatedBeamFanOut({ reducedMotion }: { reducedMotion: b
 export function JGuardToJeabLink() {
   return (
     <svg
-      className="absolute top-1/2 left-[18%] hidden h-3 w-[3.8%] -translate-y-1/2 overflow-visible md:block"
+      className="absolute top-1/2 left-[22.3%] hidden h-3 w-[3.4%] -translate-y-1/2 overflow-visible md:block"
       viewBox="0 0 37 12"
       preserveAspectRatio="none"
       strokeLinecap="round"

@@ -37,7 +37,7 @@ export function HeroSkeleton({ locale }: { locale: Locale }) {
     >
       <div aria-hidden="true" className="hero-artwork-blur pointer-events-none absolute inset-0" />
       <div aria-hidden="true" className="hero-artwork pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[78rem] px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
         <SkeletonBlock className="h-11 w-full max-w-2xl" />
         <SkeletonBlock className="mt-3 h-11 w-4/5 max-w-xl" />
@@ -53,19 +53,19 @@ export function HeroSkeleton({ locale }: { locale: Locale }) {
           <SkeletonBlock className="h-4 w-44" />
         </div>
       </div>
-        <div className="mx-auto mt-14 max-w-[1002px] overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-50/80">
+        <div className="mt-14 overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-50/80">
         <div className="flex items-center gap-3 border-b border-slate-200 bg-slate-100 p-4">
           <SkeletonBlock className="h-3 w-12 rounded-full" />
           <SkeletonBlock className="h-8 flex-1 rounded-lg bg-slate-200" />
         </div>
-        <div className="p-4 md:aspect-[1000/444] md:px-[1.2%] md:py-[1.8%]">
+        <div className="mx-auto max-w-[1096px] p-4 md:aspect-[1000/444] md:max-h-[444px] md:px-[1.2%] md:py-[1.8%]">
           <div className="mb-4 flex justify-between md:h-[7%] md:mb-[1.8%]">
             <SkeletonBlock className="h-6 w-1/3" />
             <SkeletonBlock className="h-6 w-1/4 rounded-full" />
           </div>
           <SkeletonBlock className="h-36 rounded-2xl md:h-[24%]" />
           <div className="h-14 md:h-[12%]" />
-          <div className="grid grid-cols-1 gap-4 md:h-[52%] md:grid-cols-[18%_3.8%_27.25%_1.65%_1fr] md:gap-0">
+          <div className="grid grid-cols-1 gap-4 md:h-[52%] md:grid-cols-[22.3%_3.4%_26%_3.2%_1fr] md:gap-0">
             <SkeletonBlock className="h-48 rounded-2xl md:h-full" />
             <SkeletonBlock className="h-48 rounded-2xl md:col-start-3 md:h-full" />
             <SkeletonBlock className="h-48 rounded-2xl md:col-start-5 md:h-full" />
