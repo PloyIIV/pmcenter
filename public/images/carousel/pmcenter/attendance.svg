@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="265 0 1015 720" font-family="Thonburi,sans-serif">
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f5f8fd"/>
+<rect x="265" y="0" width="1015" height="82" rx="0" fill="white"/>
+<text x="310" y="50" font-size="19" fill="#374967" font-weight="500">โครงการตัวอย่าง  /  อาคาร A</text>
+<text x="1075" y="50" font-size="17" fill="#374967" font-weight="500">ผู้ดูแลโครงการ</text>
+<text x="310" y="157" font-size="33" fill="#142745" font-weight="700">การลงเวลา</text>
+<g transform="translate(0 -4)">
+<rect x="310" y="205" width="925" height="456" rx="18" fill="white"/>
+<text x="340" y="264" font-size="23" fill="#182f54" font-weight="700">รายการทั้งหมด</text>
+<rect x="850" y="226" width="350" height="54" rx="11" fill="#f3f6fb"/>
+<text x="873" y="260" font-size="17" fill="#7789a2" font-weight="500">ค้นหารายการ...</text>
+<rect x="335" y="304" width="875" height="58" rx="8" fill="#edf4ff"/>
+<text x="353" y="341" font-size="18" fill="#344965" font-weight="700">เจ้าหน้าที่</text>
+<text x="630" y="341" font-size="18" fill="#344965" font-weight="700">เข้างาน</text>
+<text x="808" y="341" font-size="18" fill="#344965" font-weight="700">ออกงาน</text>
+<text x="1018" y="341" font-size="18" fill="#344965" font-weight="700">สถานะ</text>
+<text x="353" y="421" font-size="18" fill="#344965" font-weight="500">คุณนภา</text>
+<text x="630" y="421" font-size="18" fill="#344965" font-weight="500">08.30 น.</text>
+<text x="808" y="421" font-size="18" fill="#344965" font-weight="500">—</text>
+<rect x="1000" y="393" width="177" height="42" rx="20" fill="#fff2da"/>
+<text x="1018" y="421" font-size="18" fill="#975510" font-weight="500">กำลังทำงาน</text>
+<text x="353" y="505" font-size="18" fill="#344965" font-weight="500">คุณกิตติ</text>
+<text x="630" y="505" font-size="18" fill="#344965" font-weight="500">07.15 น.</text>
+<text x="808" y="505" font-size="18" fill="#344965" font-weight="500">16.15 น.</text>
+<rect x="1000" y="477" width="177" height="42" rx="20" fill="#def7ef"/>
+<text x="1018" y="505" font-size="18" fill="#08755b" font-weight="500">ออกงานแล้ว</text>
+<text x="353" y="589" font-size="18" fill="#344965" font-weight="500">คุณเมธา</text>
+<text x="630" y="589" font-size="18" fill="#344965" font-weight="500">07.00 น.</text>
+<text x="808" y="589" font-size="18" fill="#344965" font-weight="500">16.00 น.</text>
+<rect x="1000" y="561" width="177" height="42" rx="20" fill="#def7ef"/>
+<text x="1018" y="589" font-size="18" fill="#08755b" font-weight="500">ออกงานแล้ว</text>
+</g>
+</svg>

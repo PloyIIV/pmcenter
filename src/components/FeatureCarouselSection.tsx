@@ -9,6 +9,7 @@ import {
 } from '../data/ecosystemData';
 import { cn } from '../lib/utils';
 import { PlatformLogo } from './BrandLogos';
+import { PmcenterShowcase } from './PmcenterShowcase';
 import { CardVisualMockup } from './CardVisualMockup';
 
 interface FeatureCarouselSectionProps {
@@ -68,7 +69,7 @@ export function FeatureCarouselSection({ onOpenDemo, locale }: FeatureCarouselSe
 
   return (
     <section id="features" className="bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className={cn('mx-auto px-4 sm:px-6 lg:px-8', activePlatform === 'PMCENTER' ? 'max-w-[1440px]' : 'max-w-7xl')}>
         {/* Section Heading */}
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold tracking-wide text-blue-700 uppercase">
@@ -125,9 +126,9 @@ export function FeatureCarouselSection({ onOpenDemo, locale }: FeatureCarouselSe
           id={`tabpanel-${activePlatform}`}
           role="tabpanel"
           aria-labelledby={`tab-${activePlatform}`}
-          className="mt-10"
+          className={activePlatform === 'PMCENTER' ? 'mt-5' : 'mt-10'}
         >
-          {/* Apple Cards Carousel Track */}
+          {activePlatform === 'PMCENTER' ? <PmcenterShowcase locale={locale} /> : (
           <div className="relative">
             <div
               ref={carouselRef}
@@ -237,6 +238,7 @@ export function FeatureCarouselSection({ onOpenDemo, locale }: FeatureCarouselSe
               </button>
             </div>
           </div>
+          )}
         </div>
       </div>
 

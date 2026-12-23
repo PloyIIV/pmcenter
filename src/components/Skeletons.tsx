@@ -85,7 +85,7 @@ export function FeatureCarouselSkeleton({ locale }: { locale: Locale }) {
       aria-label={locale === 'en' ? "Loading platforms" : "กำลังโหลดข้อมูล 3 แพลตฟอร์มหลัก"}
       className="bg-white py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
           <SkeletonBlock className="h-5 w-28 rounded-full" />
           <SkeletonBlock className="mt-4 h-9 w-80 max-w-full" />
@@ -96,15 +96,15 @@ export function FeatureCarouselSkeleton({ locale }: { locale: Locale }) {
             <SkeletonBlock className="h-10 w-28 rounded-full" />
           </div>
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="rounded-3xl border border-slate-200 bg-white p-6">
-              <SkeletonBlock className="h-5 w-24 rounded-full" />
-              <SkeletonBlock className="mt-4 h-6 w-3/4" />
-              <SkeletonBlock className="mt-2 h-4 w-full" />
-              <SkeletonBlock className="mt-6 h-52 w-full rounded-2xl" />
+        <div className="mx-auto mt-5 max-w-[986px]">
+          <div className="mx-auto w-[92%] rounded-xl bg-slate-100 p-[1.6%]">
+            <div className="grid sm:grid-cols-[25%_1fr]">
+              <div className="grid grid-cols-2 gap-1 p-2 sm:grid-cols-1 sm:pt-16">
+                {Array.from({ length: 7 }, (_, i) => <SkeletonBlock key={i} className="h-10 rounded-md sm:h-8 lg:h-9 xl:h-11" />)}
+              </div>
+              <SkeletonBlock className="aspect-[1015/720] w-full" />
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>
