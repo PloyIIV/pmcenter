@@ -1,3 +1,4 @@
+import { PmcenterReportPreview } from './PmcenterReportPreview';
 import { useState } from 'react';
 import {
   Building2, Clock, Megaphone, Package, Receipt, ShieldCheck, Wrench,
@@ -17,7 +18,7 @@ export function PmcenterShowcase({ locale }: { locale: Locale }) {
     <div className="mx-auto max-w-[986px] text-slate-900">
       <span className="sr-only" aria-live="polite">{title}</span>
       <div className="mx-auto w-[92%] rounded-t-xl bg-[#e0e7ef] p-[1.6%] pb-[2%]">
-        <div className="grid bg-white sm:grid-cols-[25%_1fr]">
+        <div className="relative grid bg-white sm:grid-cols-[25%_1fr]">
           <div className="px-2 py-2 sm:py-3">
             <p className="px-1.5 text-sm font-extrabold tracking-tight text-blue-700 md:text-lg">PMCENTER</p>
             <p className="mt-4 mb-1 hidden px-1.5 text-xs font-medium text-slate-500 sm:block">
@@ -48,13 +49,7 @@ export function PmcenterShowcase({ locale }: { locale: Locale }) {
               })}
             </div>
           </div>
-          <img
-            src={`/images/carousel/pmcenter/${feature.id}.svg`}
-            alt={english ? `Example screen in Thai — ${title}` : `ภาพจำลองหน้าจอ${title}`}
-            width={1015}
-            height={720}
-            className="h-full w-full bg-[#f5f8fd] object-contain object-top"
-          />
+          <PmcenterReportPreview key={feature.id} id={feature.id} title={title} english={english} />
         </div>
       </div>
       <div className="h-2 rounded-b-[50%] bg-linear-to-b from-[#b5c2d2] via-[#e6edf5] to-[#98a6b7] shadow-lg sm:h-4">
